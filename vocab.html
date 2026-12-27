@@ -1,8 +1,9 @@
 <!DOCTYPE html>
+
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1" name="viewport"/>
 <title>Carnet de français</title>
 <style>
   :root{
@@ -102,6 +103,7 @@
     display:flex;align-items:center;gap:8px;
   }
   .lesson-title::before{content:"";width:22px;height:1px;background:var(--gold);display:inline-block;}
+  .lesson-count{font:0.68rem -apple-system,system-ui,sans-serif;color:var(--ink-soft);margin:-7px 2px 10px;}
   .grid{display:grid;grid-template-columns:1fr;gap:12px;}
   @media(min-width:640px){.grid{grid-template-columns:1fr 1fr;}}
   .card{perspective:1200px;height:126px;}
@@ -195,474 +197,703 @@
 </style>
 </head>
 <body>
-
 <header>
-  <h1>Carnet de français <span class="accent">— B1</span></h1>
-  <p class="sub">Vocabulaire par leçon + fiches de grammaire.</p>
-  <div id="mode-switch">
-    <button class="mode-btn active" id="btn-vocab">📚 Vocabulaire</button>
-    <button class="mode-btn" id="btn-gram">📐 Grammaire</button>
-  </div>
-  <input id="search" type="text" placeholder="Chercher un mot... (ex: convaincre)">
+<h1>Carnet de français <span class="accent">— B1</span></h1>
+<p class="sub">Vocabulaire par leçon + fiches de grammaire.</p>
+<div id="mode-switch">
+<button class="mode-btn active" id="btn-vocab">📚 Vocabulaire</button>
+<button class="mode-btn" id="btn-gram">📐 Grammaire</button>
+</div>
+<input id="search" placeholder="Chercher un mot... (ex: convaincre)" type="text"/>
 </header>
-
 <nav id="tabs"></nav>
-<nav id="gtabs" style="display:none;padding:12px 18px 0;flex-wrap:wrap;gap:8px;" ></nav>
-
+<nav id="gtabs" style="display:none;padding:12px 18px 0;flex-wrap:wrap;gap:8px;"></nav>
 <main>
-  <div id="vocabulaire">
-    <div id="lessons"></div>
-    <div id="empty">Aucun mot trouvé.</div>
-  </div>
-
-  <div id="grammaire">
-
-    <!-- 1. TOUT -->
-    <section class="gsection" data-g="1">
-      <div class="g-block">
-        <h2>1. TOUT — adjectif, pronom, adverbe</h2>
-        <p class="g-ar">« Tout » بيغير شكله حسب دوره في الجملة. فيه 3 استخدامات مختلفة خالص:</p>
-
-        <h3>أ) Tout comme adjectif (صفة تتفق مع الاسم)</h3>
-        <p class="g-ar">بيوصف اسم بعده، وبيتفق معاه في النوع (مذكر/مؤنث) والعدد (مفرد/جمع). معناه "كل".</p>
-        <table class="g-table">
-          <tr><th>الشكل</th><th>يستخدم مع</th><th>مثال</th><th class="ar">المعنى</th></tr>
-          <tr><td>tout</td><td>مذكر مفرد</td><td>tout le monde</td><td class="ar">كل الناس / الجميع</td></tr>
-          <tr><td>toute</td><td>مؤنث مفرد</td><td>toute la journée</td><td class="ar">طول اليوم</td></tr>
-          <tr><td>tous</td><td>مذكر جمع</td><td>tous les jours</td><td class="ar">كل يوم / كل الأيام</td></tr>
-          <tr><td>toutes</td><td>مؤنث جمع</td><td>toutes les fois</td><td class="ar">كل مرة</td></tr>
-        </table>
-
-        <h3>ب) Tout comme pronom (ضمير، شكله ثابت تقريبًا)</h3>
-        <p class="g-ar">بيحل محل اسم مذكور قبل كده أو معنى عام "كل حاجة/كل الناس"، من غير ما يتبعه اسم مباشرة.</p>
-        <div class="g-ex"><span class="fr">Tout va bien.</span><span class="ar">كل حاجة تمام (tout = neutre، كل شيء)</span></div>
-        <div class="g-ex"><span class="fr">Ils sont tous venus.</span><span class="ar">كلهم جم (هنا الـ s في tous بتتنطق /s/، بعكس الصفة اللي متتنطقش)</span></div>
-        <div class="note">فرق النطق: tous (صفة) قبل اسم = ما بتتنطقش الـ s. tous (ضمير، لوحده في آخر الجملة) = بتتنطق.</div>
-
-        <h3>ج) Tout comme adverbe (بمعنى "تمامًا / جدًا")</h3>
-        <p class="g-ar">هنا "tout" مش بيوصف اسم، ده بيوصف صفة أو حال. غالبًا لا يتغير شكله، إلا لو الصفة اللي بعده مؤنثة وبتبدأ بحرف ساكن.</p>
-        <div class="g-ex"><span class="fr">Il est tout content.</span><span class="ar">هو فرحان قوي / تمامًا</span></div>
-        <div class="g-ex"><span class="fr">Elle est toute contente.</span><span class="ar">هي فرحانة قوي (اتغيرت لـ toute لأن "contente" مؤنث وبتبدأ بحرف ساكن)</span></div>
-        <div class="g-ex"><span class="fr">Elle est tout étonnée.</span><span class="ar">هي مندهشة قوي (فضلت tout زي ما هي لأن étonnée بتبدأ بحرف متحرك é)</span></div>
-      </div>
-    </section>
-
-    <!-- 2. GERONDIF -->
-    <section class="gsection" data-g="2">
-      <div class="g-block">
-        <h2>2. Le gérondif</h2>
-        <h3>التكوين</h3>
-        <p class="g-ar"><b>en + جذر الفعل مع "nous" في المضارع + ant</b></p>
-        <table class="g-table">
-          <tr><th>الفعل</th><th>nous (présent)</th><th>Gérondif</th></tr>
-          <tr><td>parler</td><td>nous parlons</td><td>en parlant</td></tr>
-          <tr><td>finir</td><td>nous finissons</td><td>en finissant</td></tr>
-          <tr><td>faire</td><td>nous faisons</td><td>en faisant</td></tr>
-          <tr><td>prendre</td><td>nous prenons</td><td>en prenant</td></tr>
-        </table>
-        <p class="note">استثناءات: être → en étant / avoir → en ayant / savoir → en sachant</p>
-
-        <h3>الاستخدامات</h3>
-        <p class="g-ar"><b>1) حدثين في نفس الوقت (simultanéité):</b></p>
-        <div class="g-ex"><span class="fr">Il mange en regardant la télé.</span><span class="ar">بياكل وهو بيتفرج على التلفزيون</span></div>
-
-        <p class="g-ar"><b>2) الطريقة / الوسيلة (manière / moyen):</b></p>
-        <div class="g-ex"><span class="fr">J'ai appris le français en regardant des films.</span><span class="ar">اتعلمت الفرنساوي عن طريق مشاهدة الأفلام</span></div>
-
-        <p class="g-ar"><b>3) الشرط (condition):</b></p>
-        <div class="g-ex"><span class="fr">En travaillant dur, tu réussiras.</span><span class="ar">لو اشتغلت بجد، هتنجح</span></div>
-
-        <div class="note">شرط مهم: الفاعل في الجملتين لازم يكون هو نفسه. "En sortant, j'ai vu Marie" = "أنا" اللي خرج و"أنا" اللي شاف.</div>
-      </div>
-    </section>
-
-    <!-- 3. CAUSE / CONSEQUENCE -->
-    <section class="gsection" data-g="3">
-      <div class="g-block">
-        <h2>3. Cause &amp; Conséquence</h2>
-
-        <h3>La cause — السبب (ليه؟)</h3>
-        <table class="g-table">
-          <tr><th>الأداة</th><th>الاستخدام</th><th class="ar">مثال</th></tr>
-          <tr><td>parce que</td><td>+ جملة، إجابة على "pourquoi؟"</td><td class="ar">Je reste chez moi parce qu'il pleut.</td></tr>
-          <tr><td>car</td><td>+ جملة، رسمي أكتر، مبيبدأش الجملة</td><td class="ar">Il est absent, car il est malade.</td></tr>
-          <tr><td>puisque</td><td>سبب معروف/بديهي للطرفين</td><td class="ar">Puisque tu es là, aide-moi.</td></tr>
-          <tr><td>comme</td><td>في بداية الجملة</td><td class="ar">Comme il pleut, je reste chez moi.</td></tr>
-          <tr><td>grâce à</td><td>+ اسم، سبب إيجابي</td><td class="ar">Il a réussi grâce à son travail.</td></tr>
-          <tr><td>à cause de</td><td>+ اسم، سبب سلبي/محايد</td><td class="ar">Le vol est annulé à cause de la tempête.</td></tr>
-          <tr><td>en raison de</td><td>+ اسم، رسمي جدًا</td><td class="ar">en raison des travaux</td></tr>
-        </table>
-
-        <h3>La conséquence — النتيجة (فبالتالي)</h3>
-        <table class="g-table">
-          <tr><th>الأداة</th><th class="ar">مثال</th></tr>
-          <tr><td>donc</td><td class="ar">Il pleut, donc je reste chez moi.</td></tr>
-          <tr><td>alors</td><td class="ar">شفهي، نفس معنى donc تقريبًا</td></tr>
-          <tr><td>par conséquent</td><td class="ar">رسمي، للكتابة</td></tr>
-          <tr><td>c'est pourquoi</td><td class="ar">لهذا السبب</td></tr>
-          <tr><td>du coup</td><td class="ar">عامية شفهية، شائعة جدًا</td></tr>
-          <tr><td>si bien que</td><td class="ar">لدرجة إن... (+ indicatif)</td></tr>
-          <tr><td>tellement... que / si... que</td><td class="ar">شدة تؤدي لنتيجة: Il est tellement fatigué qu'il dort.</td></tr>
-        </table>
-        <p class="g-ar">قاعدة سريعة: لو الجملة بتجاوب على "ليه؟" (pourquoi) هي سبب. لو بتجاوب على "طب حصل إيه بعد كده؟" هي نتيجة.</p>
-      </div>
-    </section>
-
-    <!-- 4. PRONOMS RELATIFS -->
-    <section class="gsection" data-g="4">
-      <div class="g-block">
-        <h2>4. Les pronoms relatifs</h2>
-        <p class="g-ar">بتربط جملتين وتستبدل تكرار الاسم بضمير واحد.</p>
-
-        <h3>QUI — فاعل الجملة الفرعية</h3>
-        <div class="g-ex"><span class="fr">La fille qui parle est ma sœur.</span><span class="ar">البنت اللي بتتكلم دي أختي (qui = فاعل "parle")</span></div>
-
-        <h3>QUE / QU' — مفعول به مباشر</h3>
-        <div class="g-ex"><span class="fr">Le livre que je lis est intéressant.</span><span class="ar">الكتاب اللي بقراه ممتع (que = مفعول "lis")</span></div>
-
-        <h3>DONT — بيعوض كلمة مسبوقة بـ "de"</h3>
-        <p class="g-ar">لو الفعل أو التعبير بياخد "de" (زي avoir besoin de, parler de, être content de)، نستخدم dont بدل de + الاسم.</p>
-        <div class="g-ex"><span class="fr">C'est le livre dont j'ai besoin.</span><span class="ar">ده الكتاب اللي محتاجه (avoir besoin DE)</span></div>
-        <div class="g-ex"><span class="fr">La fille dont je parle est ma collègue.</span><span class="ar">البنت اللي بتكلم عنها زميلتي (parler DE)</span></div>
-
-        <h3>OÙ — مكان أو زمان</h3>
-        <div class="g-ex"><span class="fr">La ville où j'habite est calme.</span><span class="ar">المدينة اللي بسكن فيها هادية</span></div>
-        <div class="g-ex"><span class="fr">Le jour où je suis né...</span><span class="ar">اليوم اللي اتولدت فيه...</span></div>
-
-        <h3>LEQUEL / LAQUELLE / LESQUELS / LESQUELLES — بعد حرف جر (غالبًا للأشياء)</h3>
-        <div class="g-ex"><span class="fr">Le stylo avec lequel j'écris.</span><span class="ar">القلم اللي بكتب بيه</span></div>
-        <table class="g-table">
-          <tr><th>مع à</th><th>مع de</th></tr>
-          <tr><td>auquel</td><td>duquel</td></tr>
-          <tr><td>à laquelle</td><td>de laquelle</td></tr>
-          <tr><td>auxquels</td><td>desquels</td></tr>
-          <tr><td>auxquelles</td><td>desquelles</td></tr>
-        </table>
-      </div>
-    </section>
-
-    <!-- 5. DE vs A -->
-    <section class="gsection" data-g="5">
-      <div class="g-block">
-        <h2>5. DE vs À — المكوّن مقابل الوظيفة</h2>
-        <p class="g-ar"><b>de</b> = بيوصف المحتوى/المادة اللي فيها الشيء فعلاً (composition réelle).<br>
-        <b>à</b> = بيوصف الوظيفة أو الغرض اللي الشيء مخصص له (حتى لو فاضي).</p>
-
-        <table class="g-table">
-          <tr><th>de (محتوى/مادة)</th><th class="ar">المعنى</th><th>à (وظيفة/غرض)</th><th class="ar">المعنى</th></tr>
-          <tr><td>une tasse de café</td><td class="ar">فنجان فيه قهوة فعلاً</td><td>une tasse à café</td><td class="ar">فنجان مخصص للقهوة (ممكن يكون فاضي)</td></tr>
-          <tr><td>un verre de vin</td><td class="ar">كاس فيها نبيذ</td><td>un verre à vin</td><td class="ar">كاس مخصصة للنبيذ (فاضية)</td></tr>
-          <tr><td>une boîte de chocolats</td><td class="ar">علبة فيها شوكولاتة</td><td>une boîte à outils</td><td class="ar">صندوق مخصص للعدة</td></tr>
-        </table>
-
-        <h3>استخدامات تانية مهمة لـ "de"</h3>
-        <p class="g-ar">الأصل / المصدر: <span style="direction:ltr;display:inline-block">je viens de Bangui</span> — الملكية: <span style="direction:ltr;display:inline-block">le sac de Marie</span> — السبب أحيانًا: <span style="direction:ltr;display:inline-block">mourir de faim</span></p>
-
-        <h3>استخدامات تانية مهمة لـ "à"</h3>
-        <p class="g-ar">طريقة الطهي/التحضير: <span style="direction:ltr;display:inline-block">poulet à la crème</span> — صفة مميزة ثابتة: <span style="direction:ltr;display:inline-block">la fille aux yeux bleus</span> — المكان/الاتجاه: <span style="direction:ltr;display:inline-block">aller à Paris</span></p>
-
-        <div class="note">قاعدة سريعة للمراجعة: اسأل نفسك "هل الكلمة دي بتوصف اللي *جوه* الشيء ولا اللي الشيء *مخصص له*؟" — جوّه = de، مخصص له = à.</div>
-      </div>
-    </section>
-
-    <!-- 6. REVISION TEMPS -->
-    <section class="gsection" data-g="6">
-      <div class="g-block">
-        <h2>6. مراجعة الأزمنة (A1–A2)</h2>
-
-        <h3>Le passé composé</h3>
-        <p class="g-ar">التكوين: <b>avoir</b> أو <b>être</b> (في المضارع) + participe passé</p>
-        <table class="g-table">
-          <tr><th>نهاية الفعل في المصدر</th><th>participe passé</th><th>مثال</th></tr>
-          <tr><td>-er</td><td>-é</td><td>parler → parlé</td></tr>
-          <tr><td>-ir</td><td>-i</td><td>finir → fini</td></tr>
-          <tr><td>-re</td><td>-u</td><td>vendre → vendu</td></tr>
-        </table>
-        <p class="note">أفعال شاذة شائعة: fait (faire), dit (dire), pris (prendre), mis (mettre), vu (voir), été (être), eu (avoir)</p>
-        <p class="g-ar">أفعال بتتصرف بـ <b>être</b> (وبيتفق الـ participe مع الفاعل): أفعال الحركة/التغيير (aller, venir, arriver, partir, entrer, sortir, monter, descendre, naître, mourir, rester, retourner, tomber...) + كل الأفعال الانعكاسية (se lever, se laver...)</p>
-        <div class="g-ex"><span class="fr">Elle est partie tôt.</span><span class="ar">هي مشيت بدري (اتفق الفعل مع "elle" فاتضافت e)</span></div>
-        <div class="g-ex"><span class="fr">J'ai mangé une pomme.</span><span class="ar">أكلت تفاحة (avoir، من غير اتفاق)</span></div>
-
-        <h3>L'imparfait</h3>
-        <p class="g-ar">التكوين: جذر "nous" في المضارع (من غير ons) + نهايات: -ais, -ais, -ait, -ions, -iez, -aient</p>
-        <p class="g-ar">بيستخدم للوصف والعادة في الماضي (حاجة كانت بتتكرر أو حالة مستمرة)، بعكس passé composé اللي بيوصف حدث محدد وخلص.</p>
-        <div class="g-ex"><span class="fr">Quand j'étais petit, je jouais dehors tous les jours.</span><span class="ar">لما كنت صغير، كنت بلعب برا كل يوم (عادة/وصف)</span></div>
-        <div class="g-ex"><span class="fr">Hier, j'ai joué au foot.</span><span class="ar">إمبارح لعبت كورة (حدث محدد وخلص)</span></div>
-
-        <h3>Le futur simple</h3>
-        <p class="g-ar">التكوين: المصدر (infinitif) + نهايات: -ai, -as, -a, -ons, -ez, -ont. (أفعال -re بتشيل الـ e الأخيرة الأول)</p>
-        <table class="g-table">
-          <tr><th>الفعل</th><th>جذر Futur</th></tr>
-          <tr><td>être</td><td>ser-</td></tr>
-          <tr><td>avoir</td><td>aur-</td></tr>
-          <tr><td>aller</td><td>ir-</td></tr>
-          <tr><td>faire</td><td>fer-</td></tr>
-          <tr><td>venir</td><td>viendr-</td></tr>
-          <tr><td>pouvoir</td><td>pourr-</td></tr>
-          <tr><td>vouloir</td><td>voudr-</td></tr>
-          <tr><td>voir</td><td>verr-</td></tr>
-          <tr><td>devoir</td><td>devr-</td></tr>
-          <tr><td>savoir</td><td>saur-</td></tr>
-        </table>
-        <div class="g-ex"><span class="fr">Je viendrai demain.</span><span class="ar">هاجي بكرة</span></div>
-
-        <h3>Le futur proche (تذكير A1)</h3>
-        <p class="g-ar">aller (في المضارع) + infinitif — لحدث قريب أو مؤكد</p>
-        <div class="g-ex"><span class="fr">Je vais partir dans dix minutes.</span><span class="ar">هامشي بعد عشر دقايق</span></div>
-
-        <h3>Le conditionnel présent (مراجعة إضافية)</h3>
-        <p class="g-ar">نفس جذر futur + نهايات imparfait (-ais, -ais, -ait, -ions, -iez, -aient) — للأدب/الافتراض/الطلب المهذب</p>
-        <div class="g-ex"><span class="fr">Je voudrais un café, s'il vous plaît.</span><span class="ar">حابب/عايز قهوة لو سمحت (أسلوب مهذب)</span></div>
-      </div>
-    </section>
-
-    <!-- 7. NOMINALISATION -->
-    <section class="gsection" data-g="7">
-      <div class="g-block">
-        <h2>7. La nominalisation (تحويل الفعل إلى اسم)</h2>
-        <p class="g-ar">نستخدم تحويل الفعل لاسم (Nominalisation) لتكوين جمل أقصر وأكثر رسمية، خاصة في عناوين الصحف والتقارير. جنس الاسم المشتق بيتحدد تلقائيًا حسب النهاية (Suffixe) اللي بنضيفها:</p>
-
-        <h3>أ) النهاية -tion (أو -sion / -ation / -ition) ← دائمًا مؤنث (Féminin)</h3>
-        <p class="g-ar">أي اسم مشتق من فعل وبينتهي بـ <b>-tion</b> بياخد دايمًا <b>une / la</b> بدون أي استثناء.</p>
-        <table class="g-table">
-          <tr><th>الفعل (Verbe)</th><th>الاسم المؤنث (Nom féminin)</th><th class="ar">المعنى</th></tr>
-          <tr><td>informer</td><td>l'information (une)</td><td class="ar">معلومة / إعلام</td></tr>
-          <tr><td>polluer</td><td>la pollution</td><td class="ar">التلوث</td></tr>
-          <tr><td>organiser</td><td>l'organisation (une)</td><td class="ar">التنظيم / المنظمة</td></tr>
-          <tr><td>récupérer</td><td>la récupération</td><td class="ar">الاستعادة / إعادة التدوير</td></tr>
-          <tr><td>punir</td><td>la punition</td><td class="ar">العقاب</td></tr>
-        </table>
-
-        <h3>ب) النهاية -ment ← دائمًا مذكر (Masculin)</h3>
-        <p class="g-ar">أي اسم مشتق من فعل وبينتهي بـ <b>-ment</b> بياخد دايمًا <b>un / le</b>.</p>
-        <table class="g-table">
-          <tr><th>الفعل (Verbe)</th><th>الاسم المذكر (Nom masculin)</th><th class="ar">المعنى</th></tr>
-          <tr><td>changer</td><td>le changement</td><td class="ar">التغيير</td></tr>
-          <tr><td>développer</td><td>le développement</td><td class="ar">التطوير / التنمية</td></tr>
-          <tr><td>gouverner</td><td>le gouvernement</td><td class="ar">الحكومة</td></tr>
-          <tr><td>classer</td><td>le classement</td><td class="ar">التصنيف / الترتيب</td></tr>
-          <tr><td>entraîner</td><td>l'entraînement (un)</td><td class="ar">التدريب</td></tr>
-        </table>
-
-        <h3>ج) نهايات أخرى شائعة لتحويل الفعل لاسم</h3>
-        <table class="g-table">
-          <tr><th>النهاية</th><th>النوع</th><th>مثال (فعل ← اسم)</th><th class="ar">المعنى</th></tr>
-          <tr><td>-age</td><td>مذكر (le / un)</td><td>recycler → le recyclage</td><td class="ar">إعادة التدوير</td></tr>
-          <tr><td>-ure</td><td>مؤنث (la / une)</td><td>ouvrir → l'ouverture</td><td class="ar">الافتتاح</td></tr>
-          <tr><td>-ance / -ence</td><td>مؤنث (la / une)</td><td>exiger → l'exigence</td><td class="ar">المطلب / التشدد</td></tr>
-        </table>
-
-        <div class="g-ex">
-          <span class="fr">On a développé le tourisme durable. → Le développement du tourisme durable.</span>
-          <span class="ar">طوّرنا السياحة المستدامة ← تطوير السياحة المستدامة (عنوان صحفي موجز).</span>
-        </div>
-
-        <div class="note">انتبه: النهاية (-ment) بتيجي كمان في آخر الحال (Adverbe) المشتق من صفة (مثل: lentement ببطء). لو الكلمة مشتقة من فعل وقبلها أداة (le / un) تبقى اسم مذكر، أما لو مشتقة من صفة وبتوصف فعل تبقى حال.</div>
-      </div>
-    </section>
-
-
-    <!-- 8. VOIX ACTIVE / PASSIVE -->
-    <section class="gsection" data-g="8">
-      <div class="g-block">
-        <h2>8. La voix active et la voix passive</h2>
-        <p class="g-ar">في الجملة النشطة (active) الفاعل هو اللي بيعمل الفعل. في المبني للمجهول (passive) المفعول به هو اللي بيبقى موضوع الجملة، والفاعل الحقيقي بيتأخر أو بيتحذف.</p>
-
-        <h3>أ) المقارنة</h3>
-        <div class="g-ex"><span class="fr">Active : Le chat mange la souris.</span><span class="ar">القطة بتاكل الفار (الفاعل = le chat)</span></div>
-        <div class="g-ex"><span class="fr">Passive : La souris est mangée par le chat.</span><span class="ar">الفار بيتاكل من القطة (الموضوع = la souris)</span></div>
-
-        <h3>ب) التكوين</h3>
-        <p class="g-ar"><b>être (بنفس زمن الفعل الأصلي) + participe passé + par + الفاعل</b></p>
-        <p class="g-ar">الـ participe passé بيتفق في النوع والعدد مع <b>الفاعل الجديد</b> (اللي كان مفعول به).</p>
-        <table class="g-table">
-          <tr><th>الزمن</th><th>Active</th><th>Passive</th></tr>
-          <tr><td>présent</td><td>Le chef signe le contrat.</td><td>Le contrat est signé par le chef.</td></tr>
-          <tr><td>imparfait</td><td>Le chef signait le contrat.</td><td>Le contrat était signé par le chef.</td></tr>
-          <tr><td>passé composé</td><td>Le chef a signé le contrat.</td><td>Le contrat a été signé par le chef.</td></tr>
-          <tr><td>futur simple</td><td>Le chef signera le contrat.</td><td>Le contrat sera signé par le chef.</td></tr>
-          <tr><td>futur proche</td><td>Le chef va signer le contrat.</td><td>Le contrat va être signé par le chef.</td></tr>
-          <tr><td>conditionnel</td><td>Le chef signerait le contrat.</td><td>Le contrat serait signé par le chef.</td></tr>
-        </table>
-        <div class="note">لاحظ: في passé composé بتبقى "a été + participe". و"être" هو اللي بيتغير حسب الزمن، والـ participe بيفضل زي ما هو مع الاتفاق.</div>
-
-        <h3>ج) خطوات التحويل من active إلى passive</h3>
-        <p class="g-ar">1) المفعول به بيبقى الفاعل الجديد. 2) الفعل بيتحول لـ être + participe (بنفس الزمن). 3) الفاعل القديم بيجي بعد par (ويتحذف لو مش مهم).</p>
-        <div class="g-ex"><span class="fr">Les élèves ont fini les exercices. → Les exercices ont été finis par les élèves.</span><span class="ar">الطلبة خلصوا التمارين ← التمارين اتخلصت على إيد الطلبة</span></div>
-        <div class="g-ex"><span class="fr">On a volé ma voiture. → Ma voiture a été volée.</span><span class="ar">عربيتي اتسرقت (الفاعل مجهول، فاتحذف)</span></div>
-
-        <h3>د) امتى نستخدم passive؟</h3>
-        <p class="g-ar">• لما الفاعل مجهول أو مش مهم: <span style="direction:ltr;display:inline-block">Le musée a été fermé.</span><br>
-        • لما نحب نركز على المفعول به أو النتيجة: <span style="direction:ltr;display:inline-block">Le colis a été livré hier.</span><br>
+<div id="vocabulaire">
+<div id="lessons"></div>
+<div id="empty">Aucun mot trouvé.</div>
+</div>
+<div id="grammaire">
+<!-- 1. TOUT -->
+<section class="gsection" data-g="1">
+<div class="g-block">
+<h2>1. TOUT — adjectif, pronom, adverbe</h2>
+<p class="g-ar">« Tout » بيغير شكله حسب دوره في الجملة. فيه 3 استخدامات مختلفة خالص:</p>
+<h3>أ) Tout comme adjectif (صفة تتفق مع الاسم)</h3>
+<p class="g-ar">بيوصف اسم بعده، وبيتفق معاه في النوع (مذكر/مؤنث) والعدد (مفرد/جمع). معناه "كل".</p>
+<table class="g-table">
+<tr><th>الشكل</th><th>يستخدم مع</th><th>مثال</th><th class="ar">المعنى</th></tr>
+<tr><td>tout</td><td>مذكر مفرد</td><td>tout le monde</td><td class="ar">كل الناس / الجميع</td></tr>
+<tr><td>toute</td><td>مؤنث مفرد</td><td>toute la journée</td><td class="ar">طول اليوم</td></tr>
+<tr><td>tous</td><td>مذكر جمع</td><td>tous les jours</td><td class="ar">كل يوم / كل الأيام</td></tr>
+<tr><td>toutes</td><td>مؤنث جمع</td><td>toutes les fois</td><td class="ar">كل مرة</td></tr>
+</table>
+<h3>ب) Tout comme pronom (ضمير، شكله ثابت تقريبًا)</h3>
+<p class="g-ar">بيحل محل اسم مذكور قبل كده أو معنى عام "كل حاجة/كل الناس"، من غير ما يتبعه اسم مباشرة.</p>
+<div class="g-ex"><span class="fr">Tout va bien.</span><span class="ar">كل حاجة تمام (tout = neutre، كل شيء)</span></div>
+<div class="g-ex"><span class="fr">Ils sont tous venus.</span><span class="ar">كلهم جم (هنا الـ s في tous بتتنطق /s/، بعكس الصفة اللي متتنطقش)</span></div>
+<div class="note">فرق النطق: tous (صفة) قبل اسم = ما بتتنطقش الـ s. tous (ضمير، لوحده في آخر الجملة) = بتتنطق.</div>
+<h3>ج) Tout comme adverbe (بمعنى "تمامًا / جدًا")</h3>
+<p class="g-ar">هنا "tout" مش بيوصف اسم، ده بيوصف صفة أو حال. غالبًا لا يتغير شكله، إلا لو الصفة اللي بعده مؤنثة وبتبدأ بحرف ساكن.</p>
+<div class="g-ex"><span class="fr">Il est tout content.</span><span class="ar">هو فرحان قوي / تمامًا</span></div>
+<div class="g-ex"><span class="fr">Elle est toute contente.</span><span class="ar">هي فرحانة قوي (اتغيرت لـ toute لأن "contente" مؤنث وبتبدأ بحرف ساكن)</span></div>
+<div class="g-ex"><span class="fr">Elle est tout étonnée.</span><span class="ar">هي مندهشة قوي (فضلت tout زي ما هي لأن étonnée بتبدأ بحرف متحرك é)</span></div>
+</div>
+<div class="g-block"><h2>تعمّق أكتر</h2>
+<h3>أخطاء شائعة</h3>
+<p class="g-ar"><b>tout le / toute la</b> = كل (الشيء كله)، أما <b>chaque</b> = كل واحد لوحده. و<b>tous les deux jours</b> = يوم ويوم.</p>
+<div class="g-ex"><span class="fr">J'ai travaillé toute la nuit.</span><span class="ar">اشتغلت طول الليل</span></div>
+<div class="g-ex"><span class="fr">Chaque étudiant a un livre.</span><span class="ar">كل طالب معاه كتاب</span></div>
+<div class="g-ex"><span class="fr">pas du tout</span><span class="ar">خالص لأ</span></div>
+</div>
+</section>
+<!-- 2. GERONDIF -->
+<section class="gsection" data-g="2">
+<div class="g-block">
+<h2>2. Le gérondif</h2>
+<h3>التكوين</h3>
+<p class="g-ar"><b>en + جذر الفعل مع "nous" في المضارع + ant</b></p>
+<table class="g-table">
+<tr><th>الفعل</th><th>nous (présent)</th><th>Gérondif</th></tr>
+<tr><td>parler</td><td>nous parlons</td><td>en parlant</td></tr>
+<tr><td>finir</td><td>nous finissons</td><td>en finissant</td></tr>
+<tr><td>faire</td><td>nous faisons</td><td>en faisant</td></tr>
+<tr><td>prendre</td><td>nous prenons</td><td>en prenant</td></tr>
+</table>
+<p class="note">استثناءات: être → en étant / avoir → en ayant / savoir → en sachant</p>
+<h3>الاستخدامات</h3>
+<p class="g-ar"><b>1) حدثين في نفس الوقت (simultanéité):</b></p>
+<div class="g-ex"><span class="fr">Il mange en regardant la télé.</span><span class="ar">بياكل وهو بيتفرج على التلفزيون</span></div>
+<p class="g-ar"><b>2) الطريقة / الوسيلة (manière / moyen):</b></p>
+<div class="g-ex"><span class="fr">J'ai appris le français en regardant des films.</span><span class="ar">اتعلمت الفرنساوي عن طريق مشاهدة الأفلام</span></div>
+<p class="g-ar"><b>3) الشرط (condition):</b></p>
+<div class="g-ex"><span class="fr">En travaillant dur, tu réussiras.</span><span class="ar">لو اشتغلت بجد، هتنجح</span></div>
+<div class="note">شرط مهم: الفاعل في الجملتين لازم يكون هو نفسه. "En sortant, j'ai vu Marie" = "أنا" اللي خرج و"أنا" اللي شاف.</div>
+</div>
+<div class="g-block"><h2>تعمّق أكتر</h2>
+<h3>إزاي تعرفه وتستخدمه</h3>
+<p class="g-ar">الجيرونديف مبيتغيرش أبدًا (لا مذكر ولا جمع). النفي: <b>en ne + participe + pas</b>. ومع الأفعال الانعكاسية الضمير بيتبع الفاعل.</p>
+<div class="g-ex"><span class="fr">Il est parti en ne disant rien.</span><span class="ar">مشي من غير ما يقول حاجة</span></div>
+<div class="g-ex"><span class="fr">En me levant, j'ai vu la neige.</span><span class="ar">وأنا بقوم شفت التلج</span></div>
+<p class="g-ar"><b>tout en + participe</b> = حدثين مع بعض وبينهم تناقض.</p>
+<div class="g-ex"><span class="fr">Tout en étant riche, il vit simplement.</span><span class="ar">مع إنه غني بيعيش ببساطة</span></div>
+</div>
+</section>
+<!-- 3. CAUSE / CONSEQUENCE -->
+<section class="gsection" data-g="3">
+<div class="g-block">
+<h2>3. Cause &amp; Conséquence</h2>
+<h3>La cause — السبب (ليه؟)</h3>
+<table class="g-table">
+<tr><th>الأداة</th><th>الاستخدام</th><th class="ar">مثال</th></tr>
+<tr><td>parce que</td><td>+ جملة، إجابة على "pourquoi؟"</td><td class="ar">Je reste chez moi parce qu'il pleut.</td></tr>
+<tr><td>car</td><td>+ جملة، رسمي أكتر، مبيبدأش الجملة</td><td class="ar">Il est absent, car il est malade.</td></tr>
+<tr><td>puisque</td><td>سبب معروف/بديهي للطرفين</td><td class="ar">Puisque tu es là, aide-moi.</td></tr>
+<tr><td>comme</td><td>في بداية الجملة</td><td class="ar">Comme il pleut, je reste chez moi.</td></tr>
+<tr><td>grâce à</td><td>+ اسم، سبب إيجابي</td><td class="ar">Il a réussi grâce à son travail.</td></tr>
+<tr><td>à cause de</td><td>+ اسم، سبب سلبي/محايد</td><td class="ar">Le vol est annulé à cause de la tempête.</td></tr>
+<tr><td>en raison de</td><td>+ اسم، رسمي جدًا</td><td class="ar">en raison des travaux</td></tr>
+</table>
+<h3>La conséquence — النتيجة (فبالتالي)</h3>
+<table class="g-table">
+<tr><th>الأداة</th><th class="ar">مثال</th></tr>
+<tr><td>donc</td><td class="ar">Il pleut, donc je reste chez moi.</td></tr>
+<tr><td>alors</td><td class="ar">شفهي، نفس معنى donc تقريبًا</td></tr>
+<tr><td>par conséquent</td><td class="ar">رسمي، للكتابة</td></tr>
+<tr><td>c'est pourquoi</td><td class="ar">لهذا السبب</td></tr>
+<tr><td>du coup</td><td class="ar">عامية شفهية، شائعة جدًا</td></tr>
+<tr><td>si bien que</td><td class="ar">لدرجة إن... (+ indicatif)</td></tr>
+<tr><td>tellement... que / si... que</td><td class="ar">شدة تؤدي لنتيجة: Il est tellement fatigué qu'il dort.</td></tr>
+</table>
+<p class="g-ar">قاعدة سريعة: لو الجملة بتجاوب على "ليه؟" (pourquoi) هي سبب. لو بتجاوب على "طب حصل إيه بعد كده؟" هي نتيجة.</p>
+</div>
+<div class="g-block"><h2>تعمّق أكتر</h2>
+<h3>اختيار الأداة</h3>
+<p class="g-ar">بعد <b>parce que / puisque / comme</b> جملة كاملة، وبعد <b>à cause de / grâce à / en raison de</b> اسم بس.</p>
+<div class="g-ex"><span class="fr">à cause du bruit / grâce aux voisins</span><span class="ar">بسبب الدوشة / بفضل الجيران (de + le = du ، à + les = aux)</span></div>
+<div class="g-ex"><span class="fr">Faute de temps, je n'ai pas fini.</span><span class="ar">عشان مفيش وقت مخلصتش</span></div>
+<p class="g-ar"><b>tellement / tant</b>: قبل صفة <b>tellement/si</b>، مع اسم <b>tellement de / tant de</b>، ومع فعل <b>tellement/tant</b> بعده.</p>
+<div class="g-ex"><span class="fr">Il a tant travaillé qu'il est épuisé.</span><span class="ar">اشتغل جامد لدرجة إنه اتهد</span></div>
+</div>
+</section>
+<!-- 4. PRONOMS RELATIFS -->
+<section class="gsection" data-g="4">
+<div class="g-block">
+<h2>4. Les pronoms relatifs</h2>
+<p class="g-ar">بتربط جملتين وتستبدل تكرار الاسم بضمير واحد.</p>
+<h3>QUI — فاعل الجملة الفرعية</h3>
+<div class="g-ex"><span class="fr">La fille qui parle est ma sœur.</span><span class="ar">البنت اللي بتتكلم دي أختي (qui = فاعل "parle")</span></div>
+<h3>QUE / QU' — مفعول به مباشر</h3>
+<div class="g-ex"><span class="fr">Le livre que je lis est intéressant.</span><span class="ar">الكتاب اللي بقراه ممتع (que = مفعول "lis")</span></div>
+<h3>DONT — بيعوض كلمة مسبوقة بـ "de"</h3>
+<p class="g-ar">لو الفعل أو التعبير بياخد "de" (زي avoir besoin de, parler de, être content de)، نستخدم dont بدل de + الاسم.</p>
+<div class="g-ex"><span class="fr">C'est le livre dont j'ai besoin.</span><span class="ar">ده الكتاب اللي محتاجه (avoir besoin DE)</span></div>
+<div class="g-ex"><span class="fr">La fille dont je parle est ma collègue.</span><span class="ar">البنت اللي بتكلم عنها زميلتي (parler DE)</span></div>
+<h3>OÙ — مكان أو زمان</h3>
+<div class="g-ex"><span class="fr">La ville où j'habite est calme.</span><span class="ar">المدينة اللي بسكن فيها هادية</span></div>
+<div class="g-ex"><span class="fr">Le jour où je suis né...</span><span class="ar">اليوم اللي اتولدت فيه...</span></div>
+<!-- EXPANDED LESSON: LES PRONOMS RELATIFS -->
+<div class="g-ar">شرح موسّع للضمائر الموصولة البسيطة، مع الفروق الدقيقة والاستخدامات والأخطاء الشائعة.</div>
+<h3>1) يعني إيه Les pronoms relatifs؟</h3>
+<p class="g-ar">الضمائر الموصولة بتربط جملتين ببعض، وبتمنع تكرار الاسم. الاسم اللي الضمير بيرجع عليه اسمه <strong>Antécédent</strong>، والضمير نفسه اسمه <strong>Pronom relatif</strong>، والجملة اللي بتشرح الاسم اسمها <strong>Proposition relative</strong>.</p>
+<div class="g-ex"><span class="fr">J'ai un ami. Cet ami travaille à Paris. → J'ai un ami qui travaille à Paris.</span><span class="ar">عندي صديق بيشتغل في باريس. بدل ما نكرر ami استخدمنا qui.</span></div>
+<p class="g-ar">في المثال: <strong>un ami</strong> هو الـ Antécédent، و<strong>qui</strong> هو الضمير الموصول، و<strong>qui travaille à Paris</strong> هي الجملة الموصولة.</p>
+<h3>2) QUI — الفاعل (Sujet)</h3>
+<p class="g-ar">نستخدم QUI لما الاسم السابق يكون هو الفاعل، يعني هو اللي بيقوم بالفعل داخل الجملة الموصولة. غالبًا بييجي بعد QUI فعل مباشرة.</p>
+<div class="g-ex"><span class="fr">L'homme qui parle est mon professeur.</span><span class="ar">الرجل الذي يتكلم هو أستاذي. الرجل هو اللي بيعمل فعل الكلام.</span></div>
+<div class="g-ex"><span class="fr">Le livre qui est sur la table est à moi.</span><span class="ar">الكتاب الموجود على الطاولة يخصني. qui هنا فاعل الفعل est.</span></div>
+<div class="g-ex"><span class="fr">La voiture qui coûte cher est neuve.</span><span class="ar">السيارة التي سعرها غالي جديدة.</span></div>
+<p class="g-ar"><strong>مهم:</strong> QUI تُستخدم مع الأشخاص والأشياء، مش مع الأشخاص بس. الاختيار بيتحدد بالوظيفة النحوية، مش بنوع الاسم.</p>
+<div class="note">اختبار سريع: لو الجملة بعد الفراغ محتاجة فاعل قبل الفعل، فكّر في QUI.</div>
+<h3>3) QUE / QU' — المفعول به المباشر (COD)</h3>
+<p class="g-ar">نستخدم QUE لما الاسم السابق يكون مفعولًا به مباشرًا للفعل، يعني الفعل واقع عليه، وفيه فاعل آخر بيقوم بالفعل.</p>
+<div class="g-ex"><span class="fr">Le livre que je lis est intéressant.</span><span class="ar">الكتاب الذي أقرأه ممتع. أنا (je) الفاعل، والكتاب مفعول به مباشر.</span></div>
+<div class="g-ex"><span class="fr">La voiture que j'ai achetée est rapide.</span><span class="ar">السيارة التي اشتريتها سريعة.</span></div>
+<p class="g-ar">قبل كلمة بتبدأ بحرف متحرك أو h صامتة، تتحول QUE إلى QU':</p>
+<div class="g-ex"><span class="fr">Le film qu'il regarde. / La femme qu'elle connaît.</span><span class="ar">الفيلم الذي يشاهده / المرأة التي تعرفها.</span></div>
+<p class="g-ar"><strong>الفرق الأساسي:</strong> L'homme <strong>qui</strong> parle = الرجل هو اللي بيتكلم. L'homme <strong>que</strong> je connais = أنا اللي أعرف الرجل.</p>
+<div class="note">QUI لا تتحول إلى QU'. التغيير QUE → QU' فقط لتسهيل النطق قبل حرف متحرك أو h صامتة.</div>
+<h3>4) إزاي تفرّق بين QUI و QUE؟</h3>
+<table class="g-table">
+<tr><th>QUI</th><th>QUE</th></tr>
+<tr><td>فاعل الجملة الموصولة</td><td>مفعول به مباشر COD</td></tr>
+<tr><td>La fille qui parle.</td><td>La fille que je connais.</td></tr>
+<tr><td>البنت هي اللي بتتكلم</td><td>أنا اللي أعرف البنت</td></tr>
+<tr><td>غالبًا بعدها فعل مباشرة</td><td>غالبًا بعدها فاعل ثم فعل</td></tr>
+</table>
+<p class="g-ar">ما تعتمدش على شكل الكلمة اللي قبل الفراغ. اسأل: مين اللي بيعمل الفعل؟ لو الاسم السابق هو الفاعل استخدم QUI، ولو فيه فاعل تاني والاسم مفعول مباشر استخدم QUE.</p>
+<h3>5) OÙ — المكان والزمان</h3>
+<p class="g-ar">OÙ بترجع على مكان أو وقت حصل فيه الفعل. مش كل اسم مكان ياخد OÙ؛ لازم تكون وظيفته ظرف مكان داخل الجملة الموصولة.</p>
+<div class="g-ex"><span class="fr">La ville où j'habite est calme.</span><span class="ar">المدينة التي أسكن فيها هادئة.</span></div>
+<div class="g-ex"><span class="fr">Le restaurant où nous mangeons est excellent.</span><span class="ar">المطعم الذي نأكل فيه ممتاز.</span></div>
+<div class="g-ex"><span class="fr">Le jour où nous nous sommes rencontrés était inoubliable.</span><span class="ar">اليوم الذي التقينا فيه كان لا يُنسى.</span></div>
+<div class="g-ex"><span class="fr">L'année où je suis né.</span><span class="ar">السنة التي وُلدت فيها.</span></div>
+<p class="g-ar"><strong>قارن:</strong></p>
+<div class="g-ex"><span class="fr">La ville où je travaille. / La ville que je visite.</span><span class="ar">أعمل في المدينة: OÙ للمكان. أزور المدينة: QUE لأن المدينة مفعول به مباشر للفعل visite.</span></div>
+<h3>6) DONT — التعويض عن DE</h3>
+<p class="g-ar">نستخدم DONT لما الاسم السابق مرتبط في الجملة الموصولة بـ DE. الضمير DONT نفسه بيحل محل تركيب de + الاسم، ولذلك ما نكررش DE بعده.</p>
+<div class="g-ex"><span class="fr">J'ai un ami. Je parle de cet ami. → J'ai un ami dont je parle.</span><span class="ar">عندي صديق بتكلم عنه. parler de quelqu'un.</span></div>
+<div class="g-ex"><span class="fr">C'est le livre dont j'ai besoin.</span><span class="ar">ده الكتاب اللي أنا محتاجه. avoir besoin de quelque chose.</span></div>
+<div class="g-ex"><span class="fr">La personne dont je suis fier est mon père.</span><span class="ar">الشخص الذي أفتخر به هو والدي. être fier de quelqu'un.</span></div>
+<p class="g-ar"><strong>أفعال وتعبيرات مهمة مع DE:</strong></p>
+<table class="g-table">
+<tr><th>التعبير</th><th>مثال بالضمير DONT</th></tr>
+<tr><td>parler de</td><td>Le sujet dont je parle</td></tr>
+<tr><td>avoir besoin de</td><td>Le document dont j'ai besoin</td></tr>
+<tr><td>se souvenir de</td><td>Le jour dont je me souviens</td></tr>
+<tr><td>rêver de</td><td>Le voyage dont je rêve</td></tr>
+<tr><td>être fier de</td><td>L'enfant dont je suis fier</td></tr>
+<tr><td>s'occuper de</td><td>Le dossier dont je m'occupe</td></tr>
+</table>
+<p class="g-ar"><strong>DONT والملكية:</strong> ممكن DONT تعبر عن الملكية بمعنى الذي/التي له أو لها، وتيجي بعدها أداة تعريف واسم.</p>
+<div class="g-ex"><span class="fr">J'ai un collègue dont le père est médecin.</span><span class="ar">عندي زميل والده طبيب.</span></div>
+<div class="g-ex"><span class="fr">C'est une femme dont les enfants vivent en France.</span><span class="ar">دي امرأة أولادها عايشين في فرنسا.</span></div>
+<p class="g-ar"><strong>DONT مع الكميات:</strong> ممكن تيجي بمعنى «منهم / منها».</p>
+<div class="g-ex"><span class="fr">Il a cinq enfants, dont deux sont mariés.</span><span class="ar">عنده خمسة أطفال، اثنان منهم متزوجان.</span></div>
+<p class="g-ar"><strong>الفرق بين DONT و QUE:</strong> lire quelque chose من غير DE → QUE. parler de quelque chose وفيه DE → DONT.</p>
+<div class="note">خطأ: Le livre dont je parle de. / الصحيح: Le livre dont je parle. لأن DONT عوضت عن DE بالفعل.</div>
+<h3>7) OÙ — D'OÙ — PAR OÙ</h3>
+<div class="g-ex"><span class="fr">La ville où je travaille.</span><span class="ar">المدينة التي أعمل فيها.</span></div>
+<div class="g-ex"><span class="fr">Le pays d'où il vient.</span><span class="ar">البلد الذي أتى منه.</span></div>
+<div class="g-ex"><span class="fr">La porte par où il est entré.</span><span class="ar">الباب الذي دخل من خلاله.</span></div>
+<h3>8) اتفاق اسم المفعول مع QUE في passé composé</h3>
+<p class="g-ar">لما QUE تكون مفعولًا به مباشرًا وتسبق participe passé مع الفعل AVOIR، اسم المفعول بيتفق مع المفعول به في النوع والعدد.</p>
+<div class="g-ex"><span class="fr">Les voitures que j'ai achetées.</span><span class="ar">السيارات التي اشتريتها. voitures مؤنث جمع، لذلك achetées.</span></div>
+<div class="g-ex"><span class="fr">La lettre que j'ai écrite.</span><span class="ar">الرسالة التي كتبتها. lettre مؤنث مفرد، لذلك écrite.</span></div>
+<div class="g-ex"><span class="fr">Le livre que j'ai lu.</span><span class="ar">الكتاب الذي قرأته. livre مذكر مفرد، لذلك lu.</span></div>
+<p class="g-ar">القاعدة هنا مرتبطة بكون المفعول المباشر سبق الفعل. لا نضيف اتفاقًا لمجرد وجود QUI.</p>
+<h3>9) الجملة الموصولة المحدِّدة والإضافية</h3>
+<p class="g-ar"><strong>Relative restrictive:</strong> بتحدد أي شخص أو شيء نقصد، وعادة من غير فاصلة.</p>
+<div class="g-ex"><span class="fr">Les étudiants qui travaillent réussissent.</span><span class="ar">الطلاب الذين يجتهدون ينجحون. الجملة بتحدد مجموعة الطلاب المقصودة.</span></div>
+<p class="g-ar"><strong>Relative explicative:</strong> بتضيف معلومة جانبية، وغالبًا بنحطها بين فاصلتين.</p>
+<div class="g-ex"><span class="fr">Mon frère, qui habite à Paris, est médecin.</span><span class="ar">أخي، الذي يسكن في باريس، طبيب. المعلومة إضافية عن أخي.</span></div>
+<h3>10) ملخص اختيار الضمير</h3>
+<table class="g-table">
+<tr><th>الحالة</th><th>الضمير</th></tr>
+<tr><td>فاعل الجملة الموصولة</td><td>QUI</td></tr>
+<tr><td>مفعول مباشر COD</td><td>QUE / QU'</td></tr>
+<tr><td>مكان أو زمان</td><td>OÙ</td></tr>
+<tr><td>فعل أو صفة أو اسم يتطلب DE</td><td>DONT</td></tr>
+<tr><td>حرف جر + شخص</td><td>préposition + QUI غالبًا</td></tr>
+<tr><td>حرف جر + شيء</td><td>préposition + LEQUEL وأشكاله</td></tr>
+<tr><td>لا يوجد اسم سابق والضمير فاعل</td><td>CE QUI</td></tr>
+<tr><td>لا يوجد اسم سابق والضمير مفعول مباشر</td><td>CE QUE</td></tr>
+<tr><td>لا يوجد اسم سابق مع DE</td><td>CE DONT</td></tr>
+<tr><td>لا يوجد اسم سابق مع À</td><td>CE À QUOI</td></tr>
+</table>
+<h3>11) أخطاء شائعة لازم تتجنبها</h3>
+<ul class="g-ar">
+<li>ما تختارش QUI أو QUE على أساس إن الاسم شخص أو شيء؛ اختار حسب الوظيفة: فاعل أم مفعول.</li>
+<li>ما تستخدمش OÙ مع كل أسماء الأماكن؛ La ville que je visite صحيحة لأن المدينة مفعول مباشر.</li>
+<li>ما تكررش DE بعد DONT.</li>
+<li>فرّق بين DONT و DUQUEL: parler de → dont، près de → près duquel / près de laquelle.</li>
+<li>افتكر الدمج: à + lequel = auquel، وà + lesquels = auxquels.</li>
+<li>افتكر اتفاق participe passé مع QUE لما يسبق الفعل مع avoir.</li>
+<li>فرّق بين ce qui (فاعل) وce que (مفعول مباشر).</li>
+</ul>
+</div>
+</section><section class="gsection" data-g="5"><div class="g-block"><h2>5. CE QUI — CE QUE — CE DONT — CE À QUOI</h2><p class="g-ar">الضمائر دي بنستخدمها لما مفيش اسم محدد قبلها ترجع عليه. معناها حسب السياق: «ما / الشيء الذي».</p><h3>قاعدة مستقلة: CE QUI — CE QUE — CE DONT — CE À QUOI</h3>
+<p class="g-ar">الضمائر دي بنستخدمها لما مفيش اسم محدد قبلها ترجع عليه. معناها حسب السياق: «ما / الشيء الذي».</p>
+<p class="g-ar"><strong>CE QUI:</strong> لما تكون هي الفاعل داخل الجملة الموصولة.</p>
+<div class="g-ex"><span class="fr">Je ne comprends pas ce qui se passe.</span><span class="ar">أنا مش فاهم اللي بيحصل. ce qui فاعل se passe.</span></div>
+<div class="g-ex"><span class="fr">Ce qui m'intéresse, c'est la sécurité informatique.</span><span class="ar">اللي يهمني هو الأمن المعلوماتي.</span></div>
+<p class="g-ar"><strong>CE QUE:</strong> لما تكون مفعولًا به مباشرًا، وبعدها غالبًا فاعل ثم فعل.</p>
+<div class="g-ex"><span class="fr">Je ne comprends pas ce que tu dis.</span><span class="ar">أنا مش فاهم اللي أنت بتقوله. tu هو الفاعل وce que هو المفعول.</span></div>
+<div class="g-ex"><span class="fr">Dis-moi ce que tu veux.</span><span class="ar">قل لي ماذا تريد.</span></div>
+<p class="g-ar"><strong>CE DONT:</strong> لما التعبير محتاج DE.</p>
+<div class="g-ex"><span class="fr">C'est ce dont j'ai besoin.</span><span class="ar">ده اللي أنا محتاجه. avoir besoin DE.</span></div>
+<div class="g-ex"><span class="fr">Je sais ce dont tu parles.</span><span class="ar">أنا عارف أنت بتتكلم عن إيه. parler DE.</span></div>
+<table class="g-table">
+<tr><th>الضمير</th><th>الوظيفة</th><th>مثال</th></tr>
+<tr><td>ce qui</td><td>فاعل</td><td>Ce qui est important</td></tr>
+<tr><td>ce que</td><td>مفعول مباشر</td><td>Ce que tu veux</td></tr>
+<tr><td>ce dont</td><td>تعويض عن DE</td><td>Ce dont j'ai besoin</td></tr>
+</table>
+<h3>CE À QUOI و QUOI</h3>
+<p class="g-ar">لما يكون التعبير محتاج À ومفيش اسم محدد قبل الضمير، نستخدم CE À QUOI.</p>
+<div class="g-ex"><span class="fr">Voilà ce à quoi je pense.</span><span class="ar">ده الشيء اللي بفكر فيه. penser À.</span></div>
+<div class="g-ex"><span class="fr">C'est quelque chose à quoi je pense souvent.</span><span class="ar">ده شيء بفكر فيه كتير.</span></div>
+<p class="g-ar">QUOI ممكن تيجي بعد حرف جر، خصوصًا مع شيء أو فكرة غير محددة: à quoi, avec quoi, de quoi. لكن اختار التركيب حسب الفعل أو التعبير.</p>
+<div class="g-ex"><span class="fr">Je ne sais pas à quoi tu fais référence.</span><span class="ar">مش عارف أنت بتشير لإيه.</span></div>
+<p class="g-ar">قارن: ce <strong>dont</strong> j'ai besoin (avoir besoin de) / ce <strong>à quoi</strong> je pense (penser à).</p>
+</div></section>
+<!-- 5. DE vs A -->
+<section class="gsection" data-g="6">
+<div class="g-block">
+<h2>6. DE vs À — المكوّن مقابل الوظيفة</h2>
+<p class="g-ar"><b>de</b> = بيوصف المحتوى/المادة اللي فيها الشيء فعلاً (composition réelle).<br/>
+<b>à</b> = بيوصف الوظيفة أو الغرض اللي الشيء مخصص له (حتى لو فاضي).</p>
+<table class="g-table">
+<tr><th>de (محتوى/مادة)</th><th class="ar">المعنى</th><th>à (وظيفة/غرض)</th><th class="ar">المعنى</th></tr>
+<tr><td>une tasse de café</td><td class="ar">فنجان فيه قهوة فعلاً</td><td>une tasse à café</td><td class="ar">فنجان مخصص للقهوة (ممكن يكون فاضي)</td></tr>
+<tr><td>un verre de vin</td><td class="ar">كاس فيها نبيذ</td><td>un verre à vin</td><td class="ar">كاس مخصصة للنبيذ (فاضية)</td></tr>
+<tr><td>une boîte de chocolats</td><td class="ar">علبة فيها شوكولاتة</td><td>une boîte à outils</td><td class="ar">صندوق مخصص للعدة</td></tr>
+</table>
+<h3>استخدامات تانية مهمة لـ "de"</h3>
+<p class="g-ar">الأصل / المصدر: <span style="direction:ltr;display:inline-block">je viens de Bangui</span> — الملكية: <span style="direction:ltr;display:inline-block">le sac de Marie</span> — السبب أحيانًا: <span style="direction:ltr;display:inline-block">mourir de faim</span></p>
+<h3>استخدامات تانية مهمة لـ "à"</h3>
+<p class="g-ar">طريقة الطهي/التحضير: <span style="direction:ltr;display:inline-block">poulet à la crème</span> — صفة مميزة ثابتة: <span style="direction:ltr;display:inline-block">la fille aux yeux bleus</span> — المكان/الاتجاه: <span style="direction:ltr;display:inline-block">aller à Paris</span></p>
+<div class="note">قاعدة سريعة للمراجعة: اسأل نفسك "هل الكلمة دي بتوصف اللي *جوه* الشيء ولا اللي الشيء *مخصص له*؟" — جوّه = de، مخصص له = à.</div>
+</div>
+<div class="g-block"><h2>تعمّق أكتر</h2>
+<h3>de بعد الكميات والنفي</h3>
+<p class="g-ar">بعد كلمات الكمية (beaucoup, peu, trop, assez, un kilo) بنقول <b>de</b> من غير أداة. وفي النفي <b>un/une/des/du</b> بتتحول لـ <b>de</b> (ماعدا مع être).</p>
+<div class="g-ex"><span class="fr">beaucoup de monde / Je n'ai pas de voiture.</span><span class="ar">ناس كتير / معنديش عربية</span></div>
+<div class="g-ex"><span class="fr">Ce n'est pas un problème.</span><span class="ar">دي مش مشكلة (مع être الأداة بتفضل)</span></div>
+</div>
+</section>
+<!-- 6. REVISION TEMPS -->
+<section class="gsection" data-g="7">
+<div class="g-block">
+<h2>7. مراجعة الأزمنة (A1–A2)</h2>
+<h3>Le passé composé</h3>
+<p class="g-ar">التكوين: <b>avoir</b> أو <b>être</b> (في المضارع) + participe passé</p>
+<table class="g-table">
+<tr><th>نهاية الفعل في المصدر</th><th>participe passé</th><th>مثال</th></tr>
+<tr><td>-er</td><td>-é</td><td>parler → parlé</td></tr>
+<tr><td>-ir</td><td>-i</td><td>finir → fini</td></tr>
+<tr><td>-re</td><td>-u</td><td>vendre → vendu</td></tr>
+</table>
+<p class="note">أفعال شاذة شائعة: fait (faire), dit (dire), pris (prendre), mis (mettre), vu (voir), été (être), eu (avoir)</p>
+<p class="g-ar">أفعال بتتصرف بـ <b>être</b> (وبيتفق الـ participe مع الفاعل): أفعال الحركة/التغيير (aller, venir, arriver, partir, entrer, sortir, monter, descendre, naître, mourir, rester, retourner, tomber...) + كل الأفعال الانعكاسية (se lever, se laver...)</p>
+<div class="g-ex"><span class="fr">Elle est partie tôt.</span><span class="ar">هي مشيت بدري (اتفق الفعل مع "elle" فاتضافت e)</span></div>
+<div class="g-ex"><span class="fr">J'ai mangé une pomme.</span><span class="ar">أكلت تفاحة (avoir، من غير اتفاق)</span></div>
+<h3>L'imparfait</h3>
+<p class="g-ar">التكوين: جذر "nous" في المضارع (من غير ons) + نهايات: -ais, -ais, -ait, -ions, -iez, -aient</p>
+<p class="g-ar">بيستخدم للوصف والعادة في الماضي (حاجة كانت بتتكرر أو حالة مستمرة)، بعكس passé composé اللي بيوصف حدث محدد وخلص.</p>
+<div class="g-ex"><span class="fr">Quand j'étais petit, je jouais dehors tous les jours.</span><span class="ar">لما كنت صغير، كنت بلعب برا كل يوم (عادة/وصف)</span></div>
+<div class="g-ex"><span class="fr">Hier, j'ai joué au foot.</span><span class="ar">إمبارح لعبت كورة (حدث محدد وخلص)</span></div>
+<h3>Le futur simple</h3>
+<p class="g-ar">التكوين: المصدر (infinitif) + نهايات: -ai, -as, -a, -ons, -ez, -ont. (أفعال -re بتشيل الـ e الأخيرة الأول)</p>
+<table class="g-table">
+<tr><th>الفعل</th><th>جذر Futur</th></tr>
+<tr><td>être</td><td>ser-</td></tr>
+<tr><td>avoir</td><td>aur-</td></tr>
+<tr><td>aller</td><td>ir-</td></tr>
+<tr><td>faire</td><td>fer-</td></tr>
+<tr><td>venir</td><td>viendr-</td></tr>
+<tr><td>pouvoir</td><td>pourr-</td></tr>
+<tr><td>vouloir</td><td>voudr-</td></tr>
+<tr><td>voir</td><td>verr-</td></tr>
+<tr><td>devoir</td><td>devr-</td></tr>
+<tr><td>savoir</td><td>saur-</td></tr>
+</table>
+<div class="g-ex"><span class="fr">Je viendrai demain.</span><span class="ar">هاجي بكرة</span></div>
+<h3>Le futur proche (تذكير A1)</h3>
+<p class="g-ar">aller (في المضارع) + infinitif — لحدث قريب أو مؤكد</p>
+<div class="g-ex"><span class="fr">Je vais partir dans dix minutes.</span><span class="ar">هامشي بعد عشر دقايق</span></div>
+<h3>Le conditionnel présent (مراجعة إضافية)</h3>
+<p class="g-ar">نفس جذر futur + نهايات imparfait (-ais, -ais, -ait, -ions, -iez, -aient) — للأدب/الافتراض/الطلب المهذب</p>
+<div class="g-ex"><span class="fr">Je voudrais un café, s'il vous plaît.</span><span class="ar">حابب/عايز قهوة لو سمحت (أسلوب مهذب)</span></div>
+</div>
+<div class="g-block"><h2>تعمّق أكتر</h2>
+<h3>passé composé ولا imparfait ولا plus-que-parfait؟</h3>
+<table class="g-table"><tr><th dir="auto">الزمن</th><th dir="auto">امتى</th></tr><tr><td dir="auto">passé composé</td><td dir="auto">حدث خلص (il est arrivé)</td></tr><tr><td dir="auto">imparfait</td><td dir="auto">وصف أو عادة أو حاجة كانت شغالة (il pleuvait)</td></tr><tr><td dir="auto">plus-que-parfait</td><td dir="auto">حدث قبل حدث ماضي تاني (il était déjà parti)</td></tr></table>
+<div class="g-ex"><span class="fr">Je dormais quand il a appelé.</span><span class="ar">كنت نايم لما اتصل</span></div>
+</div>
+</section>
+<!-- 7. NOMINALISATION -->
+<section class="gsection" data-g="8">
+<div class="g-block">
+<h2>8. La nominalisation (تحويل الفعل إلى اسم)</h2>
+<p class="g-ar">نستخدم تحويل الفعل لاسم (Nominalisation) لتكوين جمل أقصر وأكثر رسمية، خاصة في عناوين الصحف والتقارير. جنس الاسم المشتق بيتحدد تلقائيًا حسب النهاية (Suffixe) اللي بنضيفها:</p>
+<h3>أ) النهاية -tion (أو -sion / -ation / -ition) ← دائمًا مؤنث (Féminin)</h3>
+<p class="g-ar">أي اسم مشتق من فعل وبينتهي بـ <b>-tion</b> بياخد دايمًا <b>une / la</b> بدون أي استثناء.</p>
+<table class="g-table">
+<tr><th>الفعل (Verbe)</th><th>الاسم المؤنث (Nom féminin)</th><th class="ar">المعنى</th></tr>
+<tr><td>informer</td><td>l'information (une)</td><td class="ar">معلومة / إعلام</td></tr>
+<tr><td>polluer</td><td>la pollution</td><td class="ar">التلوث</td></tr>
+<tr><td>organiser</td><td>l'organisation (une)</td><td class="ar">التنظيم / المنظمة</td></tr>
+<tr><td>récupérer</td><td>la récupération</td><td class="ar">الاستعادة / إعادة التدوير</td></tr>
+<tr><td>punir</td><td>la punition</td><td class="ar">العقاب</td></tr>
+</table>
+<h3>ب) النهاية -ment ← دائمًا مذكر (Masculin)</h3>
+<p class="g-ar">أي اسم مشتق من فعل وبينتهي بـ <b>-ment</b> بياخد دايمًا <b>un / le</b>.</p>
+<table class="g-table">
+<tr><th>الفعل (Verbe)</th><th>الاسم المذكر (Nom masculin)</th><th class="ar">المعنى</th></tr>
+<tr><td>changer</td><td>le changement</td><td class="ar">التغيير</td></tr>
+<tr><td>développer</td><td>le développement</td><td class="ar">التطوير / التنمية</td></tr>
+<tr><td>gouverner</td><td>le gouvernement</td><td class="ar">الحكومة</td></tr>
+<tr><td>classer</td><td>le classement</td><td class="ar">التصنيف / الترتيب</td></tr>
+<tr><td>entraîner</td><td>l'entraînement (un)</td><td class="ar">التدريب</td></tr>
+</table>
+<h3>ج) نهايات أخرى شائعة لتحويل الفعل لاسم</h3>
+<table class="g-table">
+<tr><th>النهاية</th><th>النوع</th><th>مثال (فعل ← اسم)</th><th class="ar">المعنى</th></tr>
+<tr><td>-age</td><td>مذكر (le / un)</td><td>recycler → le recyclage</td><td class="ar">إعادة التدوير</td></tr>
+<tr><td>-ure</td><td>مؤنث (la / une)</td><td>ouvrir → l'ouverture</td><td class="ar">الافتتاح</td></tr>
+<tr><td>-ance / -ence</td><td>مؤنث (la / une)</td><td>exiger → l'exigence</td><td class="ar">المطلب / التشدد</td></tr>
+</table>
+<div class="g-ex">
+<span class="fr">On a développé le tourisme durable. → Le développement du tourisme durable.</span>
+<span class="ar">طوّرنا السياحة المستدامة ← تطوير السياحة المستدامة (عنوان صحفي موجز).</span>
+</div>
+<div class="note">انتبه: النهاية (-ment) بتيجي كمان في آخر الحال (Adverbe) المشتق من صفة (مثل: lentement ببطء). لو الكلمة مشتقة من فعل وقبلها أداة (le / un) تبقى اسم مذكر، أما لو مشتقة من صفة وبتوصف فعل تبقى حال.</div>
+</div>
+<div class="g-block"><h2>تعمّق أكتر</h2>
+<h3>ملاحظات</h3>
+<p class="g-ar">النهايات بتدي مؤشر على النوع مش قاعدة مطلقة: <b>-age</b> غالبًا مذكر (بس la page, l'image, la plage مؤنث). وفيه أسماء من غير نهاية: <b>partir → le départ، arriver → l'arrivée، vendre → la vente، choisir → le choix</b>.</p>
+<div class="g-ex"><span class="fr">Les prix augmentent. → L'augmentation des prix.</span><span class="ar">الأسعار بتزيد ← زيادة الأسعار</span></div>
+</div>
+</section>
+<!-- 8. VOIX ACTIVE / PASSIVE -->
+<section class="gsection" data-g="9">
+<div class="g-block">
+<h2>9. La voix active et la voix passive</h2>
+<p class="g-ar">في الجملة النشطة (active) الفاعل هو اللي بيعمل الفعل. في المبني للمجهول (passive) المفعول به هو اللي بيبقى موضوع الجملة، والفاعل الحقيقي بيتأخر أو بيتحذف.</p>
+<h3>أ) المقارنة</h3>
+<div class="g-ex"><span class="fr">Active : Le chat mange la souris.</span><span class="ar">القطة بتاكل الفار (الفاعل = le chat)</span></div>
+<div class="g-ex"><span class="fr">Passive : La souris est mangée par le chat.</span><span class="ar">الفار بيتاكل من القطة (الموضوع = la souris)</span></div>
+<h3>ب) التكوين</h3>
+<p class="g-ar"><b>être (بنفس زمن الفعل الأصلي) + participe passé + par + الفاعل</b></p>
+<p class="g-ar">الـ participe passé بيتفق في النوع والعدد مع <b>الفاعل الجديد</b> (اللي كان مفعول به).</p>
+<table class="g-table">
+<tr><th>الزمن</th><th>Active</th><th>Passive</th></tr>
+<tr><td>présent</td><td>Le chef signe le contrat.</td><td>Le contrat est signé par le chef.</td></tr>
+<tr><td>imparfait</td><td>Le chef signait le contrat.</td><td>Le contrat était signé par le chef.</td></tr>
+<tr><td>passé composé</td><td>Le chef a signé le contrat.</td><td>Le contrat a été signé par le chef.</td></tr>
+<tr><td>futur simple</td><td>Le chef signera le contrat.</td><td>Le contrat sera signé par le chef.</td></tr>
+<tr><td>futur proche</td><td>Le chef va signer le contrat.</td><td>Le contrat va être signé par le chef.</td></tr>
+<tr><td>conditionnel</td><td>Le chef signerait le contrat.</td><td>Le contrat serait signé par le chef.</td></tr>
+</table>
+<div class="note">لاحظ: في passé composé بتبقى "a été + participe". و"être" هو اللي بيتغير حسب الزمن، والـ participe بيفضل زي ما هو مع الاتفاق.</div>
+<h3>ج) خطوات التحويل من active إلى passive</h3>
+<p class="g-ar">1) المفعول به بيبقى الفاعل الجديد. 2) الفعل بيتحول لـ être + participe (بنفس الزمن). 3) الفاعل القديم بيجي بعد par (ويتحذف لو مش مهم).</p>
+<div class="g-ex"><span class="fr">Les élèves ont fini les exercices. → Les exercices ont été finis par les élèves.</span><span class="ar">الطلبة خلصوا التمارين ← التمارين اتخلصت على إيد الطلبة</span></div>
+<div class="g-ex"><span class="fr">On a volé ma voiture. → Ma voiture a été volée.</span><span class="ar">عربيتي اتسرقت (الفاعل مجهول، فاتحذف)</span></div>
+<h3>د) امتى نستخدم passive؟</h3>
+<p class="g-ar">• لما الفاعل مجهول أو مش مهم: <span style="direction:ltr;display:inline-block">Le musée a été fermé.</span><br/>
+        • لما نحب نركز على المفعول به أو النتيجة: <span style="direction:ltr;display:inline-block">Le colis a été livré hier.</span><br/>
         • في الأخبار والتقارير الرسمية: <span style="direction:ltr;display:inline-block">Le président sera élu en mai.</span></p>
-
-        <h3>هـ) par و de</h3>
-        <p class="g-ar">الأغلب <b>par</b>. بس مع أفعال الشعور أو الحالة (aimer, respecter, craindre, connaître) أو الأفعال اللي بتوصف حالة، بنستخدم <b>de</b> أحيانًا.</p>
-        <div class="g-ex"><span class="fr">Il est respecté de tous.</span><span class="ar">كل الناس بتحترمه</span></div>
-        <div class="g-ex"><span class="fr">La rue était couverte de neige.</span><span class="ar">الشارع كان مغطى بالتلج (حالة)</span></div>
-
-        <h3>و) ملاحظات مهمة</h3>
-        <p class="g-ar">• الـ passive بيتعمل بس مع الأفعال المتعدية (اللي ليها مفعول به مباشر). أفعال زي aller, dormir, arriver مفيهاش passive.<br>
-        • الأفعال المتعدية بحرف جر (parler à, obéir à...) في العموم مبتتحولش بسهولة.<br>
+<h3>هـ) par و de</h3>
+<p class="g-ar">الأغلب <b>par</b>. بس مع أفعال الشعور أو الحالة (aimer, respecter, craindre, connaître) أو الأفعال اللي بتوصف حالة، بنستخدم <b>de</b> أحيانًا.</p>
+<div class="g-ex"><span class="fr">Il est respecté de tous.</span><span class="ar">كل الناس بتحترمه</span></div>
+<div class="g-ex"><span class="fr">La rue était couverte de neige.</span><span class="ar">الشارع كان مغطى بالتلج (حالة)</span></div>
+<h3>و) ملاحظات مهمة</h3>
+<p class="g-ar">• الـ passive بيتعمل بس مع الأفعال المتعدية (اللي ليها مفعول به مباشر). أفعال زي aller, dormir, arriver مفيهاش passive.<br/>
+        • الأفعال المتعدية بحرف جر (parler à, obéir à...) في العموم مبتتحولش بسهولة.<br/>
         • بديل شائع في الشفهي: ضمير <b>on</b> + active: <span style="direction:ltr;display:inline-block">On a fermé le musée.</span></p>
-        <div class="note">تمرين سريع: حوّل "Le jury a élu le gagnant" ← "Le gagnant a été élu par le jury".</div>
-      </div>
-    </section>
-
-
-    <!-- 9. CONDITIONNEL / HYPOTHESE -->
-    <section class="gsection" data-g="9">
-      <div class="g-block">
-        <h2>9. Le conditionnel — l'hypothèse (si...)</h2>
-        <p class="g-ar">بنستخدم <b>si</b> للشرط. الزمن اللي بعد si هو اللي بيحدد درجة الاحتمال، والنتيجة بتتبعه:</p>
-        <table class="g-table">
-          <tr><th>النوع</th><th>si +</th><th>النتيجة</th><th>مثال</th></tr>
-          <tr><td>شرط محتمل</td><td>présent</td><td>futur simple</td><td>Si tu travailles, tu réussiras.<br><span class="ar">لو هتشتغل، هتنجح</span></td></tr>
-          <tr><td>افتراض خيالي / مستبعد (الحاضر)</td><td>imparfait</td><td>conditionnel présent</td><td>Si j'avais une bourse, j'étudierais à l'étranger.<br><span class="ar">لو كان عندي منحة كنت هدرس برا (بس مفيش منحة)</span></td></tr>
-          <tr><td>شرط مستحيل (الماضي)</td><td>plus-que-parfait</td><td>conditionnel passé</td><td>Si j'avais su, je serais venu.<br><span class="ar">لو كنت أعرف كنت جيت (فات الأوان)</span></td></tr>
-        </table>
-        <div class="note">قاعدة ذهبية: مفيش conditionnel بعد si أبدًا. الـ conditionnel بيكون في جملة النتيجة بس.<br>✗ Si j'aurais une bourse...<br>✓ Si j'avais une bourse...</div>
-
-        <h3>التكوين</h3>
-        <p class="g-ar"><b>Conditionnel présent</b> = جذر الـ futur + نهايات imparfait (-ais, -ais, -ait, -ions, -iez, -aient)</p>
-        <table class="g-table">
-          <tr><th>الفعل</th><th>je...</th><th>nous...</th></tr>
-          <tr><td>parler</td><td>je parlerais</td><td>nous parlerions</td></tr>
-          <tr><td>finir</td><td>je finirais</td><td>nous finirions</td></tr>
-          <tr><td>être</td><td>je serais</td><td>nous serions</td></tr>
-          <tr><td>avoir</td><td>j'aurais</td><td>nous aurions</td></tr>
-          <tr><td>aller</td><td>j'irais</td><td>nous irions</td></tr>
-          <tr><td>faire</td><td>je ferais</td><td>nous ferions</td></tr>
-          <tr><td>pouvoir</td><td>je pourrais</td><td>nous pourrions</td></tr>
-          <tr><td>vouloir</td><td>je voudrais</td><td>nous voudrions</td></tr>
-        </table>
-        <p class="g-ar"><b>Conditionnel passé</b> = avoir / être في الـ conditionnel présent + participe passé: <span style="direction:ltr;display:inline-block">j'aurais fait, elle serait partie, ils se seraient méfiés</span></p>
-
-        <h3>ترتيب الجملة</h3>
-        <p class="g-ar">جملة الشرط ممكن تيجي أول أو تاني. لو أول، بنحط فاصلة.</p>
-        <div class="g-ex"><span class="fr">J'étudierais à l'étranger si j'avais une bourse.</span><span class="ar">كنت هدرس برا لو كان عندي منحة</span></div>
-
-        <h3>استخدامات تانية للـ conditionnel</h3>
-        <div class="g-ex"><span class="fr">À ta place, je me méfierais.</span><span class="ar">لو كنت مكانك كنت هحذر (نصيحة)</span></div>
-        <div class="g-ex"><span class="fr">Je voudrais un café, s'il vous plaît.</span><span class="ar">لو سمحت عايز قهوة (أدب في الطلب)</span></div>
-        <div class="g-ex"><span class="fr">Si j'étais lucide, je ne ferais pas ça.</span><span class="ar">لو كنت واعي مكنتش عملت كده</span></div>
-      </div>
-    </section>
-
-    <!-- 10. VERBES PRONOMINAUX -->
-    <section class="gsection" data-g="10">
-      <div class="g-block">
-        <h2>10. Les verbes pronominaux</h2>
-        <p class="g-ar">هي الأفعال اللي بتتصرف مع ضمير إضافي بعد الفاعل: <b>se + فعل</b>. الضمير ده لازم يتغير مع الفاعل.</p>
-        <table class="g-table">
-          <tr><th>الفاعل</th><th>الضمير</th><th>se lever (présent)</th></tr>
-          <tr><td>je</td><td>me (m')</td><td>je me lève</td></tr>
-          <tr><td>tu</td><td>te (t')</td><td>tu te lèves</td></tr>
-          <tr><td>il / elle / on</td><td>se (s')</td><td>il se lève</td></tr>
-          <tr><td>nous</td><td>nous</td><td>nous nous levons</td></tr>
-          <tr><td>vous</td><td>vous</td><td>vous vous levez</td></tr>
-          <tr><td>ils / elles</td><td>se (s')</td><td>ils se lèvent</td></tr>
-        </table>
-
-        <h3>الأنواع</h3>
-        <table class="g-table">
-          <tr><th>النوع</th><th>الفكرة</th><th>مثال</th></tr>
-          <tr><td>réfléchi</td><td class="ar">الفاعل بيعمل الفعل في نفسه</td><td>Je me lave. / Elle se prépare.</td></tr>
-          <tr><td>réciproque</td><td class="ar">اتنين أو أكتر بيتبادلوا الفعل (جمع بس)</td><td>Ils se parlent. / Nous nous écrivons.</td></tr>
-          <tr><td>idiomatique</td><td class="ar">الفعل ده مبيتقالش غير بالصيغة دي، أو معناه بيتغير</td><td>se méfier, s'évanouir, s'épanouir, se rebeller, se révolter</td></tr>
-          <tr><td>sens passif</td><td class="ar">الشيء هو اللي بيحصل عليه الفعل</td><td>Ça se produit souvent. / Le film se déroule à Paris.</td></tr>
-        </table>
-
-        <h3>الماضي (passé composé)</h3>
-        <p class="g-ar">دايمًا بـ <b>être</b>. الـ participe passé بيتفق مع الفاعل <b>لو "se" هو المفعول المباشر (COD)</b>.</p>
-        <div class="g-ex"><span class="fr">Elle s'est levée tôt.</span><span class="ar">هي صحيت بدري (اتفق: se = COD)</span></div>
-        <div class="g-ex"><span class="fr">Les enfants se sont révoltés.</span><span class="ar">الولاد اتمردوا (اتفق)</span></div>
-        <p class="g-ar"><b>مفيش اتفاق</b> في حالتين:<br>
-        1) لو "se" هو مفعول غير مباشر (COI، يعني parler à, écrire à, téléphoner à...): <span style="direction:ltr;display:inline-block">Elles se sont parlé.</span><br>
+<div class="note">تمرين سريع: حوّل "Le jury a élu le gagnant" ← "Le gagnant a été élu par le jury".</div>
+</div>
+<div class="g-block"><h2>تعمّق أكتر</h2>
+<h3>أخطاء لازم تتجنبها</h3>
+<p class="g-ar">المفعول غير المباشر مبيبقاش فاعل في المبني للمجهول: منقولش <s>Il a été demandé de venir</s> بمعنى "هو اتطلب منه"، نقول <b>On lui a demandé de venir</b>.</p>
+<p class="g-ar">متخلطش بين <b>être</b> بتاع المبني للمجهول و être بتاع passé composé: <b>Il est parti</b> (مشي، ماضي) لكن <b>Il est invité</b> (بيتعزم، مجهول مضارع).</p>
+<div class="g-ex"><span class="fr">La lettre avait été envoyée.</span><span class="ar">الجواب كان اتبعت</span></div>
+<div class="g-ex"><span class="fr">Ce produit se vend bien.</span><span class="ar">المنتج ده بيتباع كويس (se + فعل بمعنى المجهول)</span></div>
+</div>
+</section>
+<!-- 9. CONDITIONNEL / HYPOTHESE -->
+<section class="gsection" data-g="10">
+<div class="g-block">
+<h2>10. Le conditionnel — l'hypothèse (si...)</h2>
+<p class="g-ar">بنستخدم <b>si</b> للشرط. الزمن اللي بعد si هو اللي بيحدد درجة الاحتمال، والنتيجة بتتبعه:</p>
+<table class="g-table">
+<tr><th>النوع</th><th>si +</th><th>النتيجة</th><th>مثال</th></tr>
+<tr><td>شرط محتمل</td><td>présent</td><td>futur simple</td><td>Si tu travailles, tu réussiras.<br/><span class="ar">لو هتشتغل، هتنجح</span></td></tr>
+<tr><td>افتراض خيالي / مستبعد (الحاضر)</td><td>imparfait</td><td>conditionnel présent</td><td>Si j'avais une bourse, j'étudierais à l'étranger.<br/><span class="ar">لو كان عندي منحة كنت هدرس برا (بس مفيش منحة)</span></td></tr>
+<tr><td>شرط مستحيل (الماضي)</td><td>plus-que-parfait</td><td>conditionnel passé</td><td>Si j'avais su, je serais venu.<br/><span class="ar">لو كنت أعرف كنت جيت (فات الأوان)</span></td></tr>
+</table>
+<div class="note">قاعدة ذهبية: مفيش conditionnel بعد si أبدًا. الـ conditionnel بيكون في جملة النتيجة بس.<br/>✗ Si j'aurais une bourse...<br/>✓ Si j'avais une bourse...</div>
+<h3>التكوين</h3>
+<p class="g-ar"><b>Conditionnel présent</b> = جذر الـ futur + نهايات imparfait (-ais, -ais, -ait, -ions, -iez, -aient)</p>
+<table class="g-table">
+<tr><th>الفعل</th><th>je...</th><th>nous...</th></tr>
+<tr><td>parler</td><td>je parlerais</td><td>nous parlerions</td></tr>
+<tr><td>finir</td><td>je finirais</td><td>nous finirions</td></tr>
+<tr><td>être</td><td>je serais</td><td>nous serions</td></tr>
+<tr><td>avoir</td><td>j'aurais</td><td>nous aurions</td></tr>
+<tr><td>aller</td><td>j'irais</td><td>nous irions</td></tr>
+<tr><td>faire</td><td>je ferais</td><td>nous ferions</td></tr>
+<tr><td>pouvoir</td><td>je pourrais</td><td>nous pourrions</td></tr>
+<tr><td>vouloir</td><td>je voudrais</td><td>nous voudrions</td></tr>
+</table>
+<p class="g-ar"><b>Conditionnel passé</b> = avoir / être في الـ conditionnel présent + participe passé: <span style="direction:ltr;display:inline-block">j'aurais fait, elle serait partie, ils se seraient méfiés</span></p>
+<h3>ترتيب الجملة</h3>
+<p class="g-ar">جملة الشرط ممكن تيجي أول أو تاني. لو أول، بنحط فاصلة.</p>
+<div class="g-ex"><span class="fr">J'étudierais à l'étranger si j'avais une bourse.</span><span class="ar">كنت هدرس برا لو كان عندي منحة</span></div>
+<h3>استخدامات تانية للـ conditionnel</h3>
+<div class="g-ex"><span class="fr">À ta place, je me méfierais.</span><span class="ar">لو كنت مكانك كنت هحذر (نصيحة)</span></div>
+<div class="g-ex"><span class="fr">Je voudrais un café, s'il vous plaît.</span><span class="ar">لو سمحت عايز قهوة (أدب في الطلب)</span></div>
+<div class="g-ex"><span class="fr">Si j'étais lucide, je ne ferais pas ça.</span><span class="ar">لو كنت واعي مكنتش عملت كده</span></div>
+</div>
+<div class="g-block"><h2>تعمّق أكتر</h2>
+<h3>تسلسل الحل في 3 خطوات</h3>
+<p class="g-ar">1) بص على زمن الفعل بعد <b>si</b>. 2) اختار زمن النتيجة من الجدول. 3) <b>si + il/ils = s'il / s'ils</b>، لكن si elle تفضل زي ما هي.</p>
+<h3>صور تانية</h3>
+<table class="g-table"><tr><th dir="auto">التركيب</th><th dir="auto">مثال</th></tr><tr><td dir="auto">si + présent → présent</td><td dir="auto">Si on chauffe l'eau, elle bout.</td></tr><tr><td dir="auto">si + présent → impératif</td><td dir="auto">Si tu as le temps, appelle-moi.</td></tr><tr><td dir="auto">à condition que + subjonctif</td><td dir="auto">Je viens à condition qu'il vienne.</td></tr><tr><td dir="auto">à moins que + subjonctif</td><td dir="auto">On sortira à moins qu'il (ne) pleuve.</td></tr><tr><td dir="auto">au cas où + conditionnel</td><td dir="auto">Au cas où tu serais en retard, préviens-moi.</td></tr><tr><td dir="auto">sinon</td><td dir="auto">Dépêche-toi, sinon tu seras en retard.</td></tr></table>
+</div>
+</section>
+<!-- 10. VERBES PRONOMINAUX -->
+<section class="gsection" data-g="11">
+<div class="g-block">
+<h2>11. Les verbes pronominaux</h2>
+<p class="g-ar">هي الأفعال اللي بتتصرف مع ضمير إضافي بعد الفاعل: <b>se + فعل</b>. الضمير ده لازم يتغير مع الفاعل.</p>
+<table class="g-table">
+<tr><th>الفاعل</th><th>الضمير</th><th>se lever (présent)</th></tr>
+<tr><td>je</td><td>me (m')</td><td>je me lève</td></tr>
+<tr><td>tu</td><td>te (t')</td><td>tu te lèves</td></tr>
+<tr><td>il / elle / on</td><td>se (s')</td><td>il se lève</td></tr>
+<tr><td>nous</td><td>nous</td><td>nous nous levons</td></tr>
+<tr><td>vous</td><td>vous</td><td>vous vous levez</td></tr>
+<tr><td>ils / elles</td><td>se (s')</td><td>ils se lèvent</td></tr>
+</table>
+<h3>الأنواع</h3>
+<table class="g-table">
+<tr><th>النوع</th><th>الفكرة</th><th>مثال</th></tr>
+<tr><td>réfléchi</td><td class="ar">الفاعل بيعمل الفعل في نفسه</td><td>Je me lave. / Elle se prépare.</td></tr>
+<tr><td>réciproque</td><td class="ar">اتنين أو أكتر بيتبادلوا الفعل (جمع بس)</td><td>Ils se parlent. / Nous nous écrivons.</td></tr>
+<tr><td>idiomatique</td><td class="ar">الفعل ده مبيتقالش غير بالصيغة دي، أو معناه بيتغير</td><td>se méfier, s'évanouir, s'épanouir, se rebeller, se révolter</td></tr>
+<tr><td>sens passif</td><td class="ar">الشيء هو اللي بيحصل عليه الفعل</td><td>Ça se produit souvent. / Le film se déroule à Paris.</td></tr>
+</table>
+<h3>الماضي (passé composé)</h3>
+<p class="g-ar">دايمًا بـ <b>être</b>. الـ participe passé بيتفق مع الفاعل <b>لو "se" هو المفعول المباشر (COD)</b>.</p>
+<div class="g-ex"><span class="fr">Elle s'est levée tôt.</span><span class="ar">هي صحيت بدري (اتفق: se = COD)</span></div>
+<div class="g-ex"><span class="fr">Les enfants se sont révoltés.</span><span class="ar">الولاد اتمردوا (اتفق)</span></div>
+<p class="g-ar"><b>مفيش اتفاق</b> في حالتين:<br/>
+        1) لو "se" هو مفعول غير مباشر (COI، يعني parler à, écrire à, téléphoner à...): <span style="direction:ltr;display:inline-block">Elles se sont parlé.</span><br/>
         2) لو بعد الفعل في مفعول مباشر: <span style="direction:ltr;display:inline-block">Elle s'est lavé les mains.</span></p>
-
-        <h3>النفي والمصدر والأمر</h3>
-        <div class="g-ex"><span class="fr">Je ne me méfie pas. / Il ne s'est pas évanoui.</span><span class="ar">ne قبل الضمير، pas بعد الفعل (أو بعد être في الماضي)</span></div>
-        <div class="g-ex"><span class="fr">Je vais me lever. / Tu vas te lever.</span><span class="ar">مع المصدر الضمير بيتغير حسب الفاعل</span></div>
-        <div class="g-ex"><span class="fr">Lève-toi ! / Ne te lève pas !</span><span class="ar">الأمر: الإيجاب الضمير بعد الفعل (toi)، والنفي قبله (te)</span></div>
-      </div>
-    </section>
-
-    <!-- 11. LEQUEL -->
-    <section class="gsection" data-g="11">
-      <div class="g-block">
-        <h2>11. Lequel — pronom relatif composé</h2>
-        <p class="g-ar">بنستخدمه <b>بعد حرف جر</b> (avec, pour, sans, dans, sur, grâce à, parmi...)، وغالبًا مع الأشياء. بيتفق مع الاسم اللي بيعوضه.</p>
-        <table class="g-table">
-          <tr><th></th><th>مفرد</th><th>جمع</th></tr>
-          <tr><td>مذكر</td><td>lequel</td><td>lesquels</td></tr>
-          <tr><td>مؤنث</td><td>laquelle</td><td>lesquelles</td></tr>
-        </table>
-
-        <h3>أمثلة</h3>
-        <div class="g-ex"><span class="fr">La poulie avec laquelle on soulève les charges.</span><span class="ar">البكرة اللي بنرفع بيها الأحمال</span></div>
-        <div class="g-ex"><span class="fr">Le laboratoire dans lequel il travaillait.</span><span class="ar">المعمل اللي كان بيشتغل فيه</span></div>
-        <div class="g-ex"><span class="fr">Les raisons pour lesquelles ils se sont révoltés.</span><span class="ar">الأسباب اللي اتمردوا عشانها</span></div>
-
-        <h3>الاندماج مع à و de</h3>
-        <table class="g-table">
-          <tr><th>مع à</th><th>مع de</th></tr>
-          <tr><td>auquel</td><td>duquel</td></tr>
-          <tr><td>à laquelle</td><td>de laquelle</td></tr>
-          <tr><td>auxquels</td><td>desquels</td></tr>
-          <tr><td>auxquelles</td><td>desquelles</td></tr>
-        </table>
-        <div class="g-ex"><span class="fr">Le projet auquel je pense.</span><span class="ar">المشروع اللي بفكر فيه (penser à)</span></div>
-        <div class="g-ex"><span class="fr">La montagne au sommet de laquelle nous sommes arrivés.</span><span class="ar">الجبل اللي وصلنا لقمته (au sommet DE)</span></div>
-
-        <h3>ملاحظات مهمة</h3>
-        <p class="g-ar">• مع الأشخاص بنستخدم عادةً <b>préposition + qui</b>: <span style="direction:ltr;display:inline-block">la personne avec qui je travaille</span>.<br>
-        • مع <b>parmi</b> و <b>entre</b> بنستخدم lequel حتى للأشخاص: <span style="direction:ltr;display:inline-block">les gens parmi lesquels il y avait des ouvriers</span>.<br>
-        • لو الفعل بياخد de مباشرة (avoir besoin de, parler de) نستخدم <b>dont</b> مش duquel: <span style="direction:ltr;display:inline-block">l'outil dont j'ai besoin</span>.<br>
+<h3>النفي والمصدر والأمر</h3>
+<div class="g-ex"><span class="fr">Je ne me méfie pas. / Il ne s'est pas évanoui.</span><span class="ar">ne قبل الضمير، pas بعد الفعل (أو بعد être في الماضي)</span></div>
+<div class="g-ex"><span class="fr">Je vais me lever. / Tu vas te lever.</span><span class="ar">مع المصدر الضمير بيتغير حسب الفاعل</span></div>
+<div class="g-ex"><span class="fr">Lève-toi ! / Ne te lève pas !</span><span class="ar">الأمر: الإيجاب الضمير بعد الفعل (toi)، والنفي قبله (te)</span></div>
+</div>
+</section>
+<!-- 11. LEQUEL -->
+<section class="gsection" data-g="12">
+<div class="g-block">
+<h2>12. Lequel — pronom relatif composé</h2>
+<p class="g-ar">بنستخدمه <b>بعد حرف جر</b> (avec, pour, sans, dans, sur, grâce à, parmi...)، وغالبًا مع الأشياء. بيتفق مع الاسم اللي بيعوضه.</p>
+<table class="g-table">
+<tr><th></th><th>مفرد</th><th>جمع</th></tr>
+<tr><td>مذكر</td><td>lequel</td><td>lesquels</td></tr>
+<tr><td>مؤنث</td><td>laquelle</td><td>lesquelles</td></tr>
+</table>
+<h3>أمثلة</h3>
+<div class="g-ex"><span class="fr">La poulie avec laquelle on soulève les charges.</span><span class="ar">البكرة اللي بنرفع بيها الأحمال</span></div>
+<div class="g-ex"><span class="fr">Le laboratoire dans lequel il travaillait.</span><span class="ar">المعمل اللي كان بيشتغل فيه</span></div>
+<div class="g-ex"><span class="fr">Les raisons pour lesquelles ils se sont révoltés.</span><span class="ar">الأسباب اللي اتمردوا عشانها</span></div>
+<h3>الاندماج مع à و de</h3>
+<div class="g-ex"><span class="fr">Le projet auquel je pense.</span><span class="ar">المشروع اللي بفكر فيه (penser à)</span></div>
+<div class="g-ex"><span class="fr">La montagne au sommet de laquelle nous sommes arrivés.</span><span class="ar">الجبل اللي وصلنا لقمته (au sommet DE)</span></div>
+<h3>ملاحظات مهمة</h3>
+<p class="g-ar">• مع الأشخاص بنستخدم عادةً <b>préposition + qui</b>: <span style="direction:ltr;display:inline-block">la personne avec qui je travaille</span>.<br/>
+        • مع <b>parmi</b> و <b>entre</b> بنستخدم lequel حتى للأشخاص: <span style="direction:ltr;display:inline-block">les gens parmi lesquels il y avait des ouvriers</span>.<br/>
+        • لو الفعل بياخد de مباشرة (avoir besoin de, parler de) نستخدم <b>dont</b> مش duquel: <span style="direction:ltr;display:inline-block">l'outil dont j'ai besoin</span>.<br/>
         • لو المكان أو الزمان: <b>où</b> أبسط: <span style="direction:ltr;display:inline-block">la ville où j'habite = la ville dans laquelle j'habite</span>.</p>
-      </div>
-    </section>
-
-    <!-- 12. PARTICIPE PRESENT -->
-    <section class="gsection" data-g="12">
-      <div class="g-block">
-        <h2>12. Le participe présent</h2>
-        <h3>التكوين</h3>
-        <p class="g-ar"><b>جذر "nous" في المضارع + ant</b> (نفس الجيرونديف، بس من غير en)</p>
-        <table class="g-table">
-          <tr><th>الفعل</th><th>nous (présent)</th><th>Participe présent</th></tr>
-          <tr><td>parler</td><td>nous parlons</td><td>parlant</td></tr>
-          <tr><td>finir</td><td>nous finissons</td><td>finissant</td></tr>
-          <tr><td>faire</td><td>nous faisons</td><td>faisant</td></tr>
-          <tr><td>prendre</td><td>nous prenons</td><td>prenant</td></tr>
-        </table>
-        <p class="note">استثناءات: être → étant / avoir → ayant / savoir → sachant</p>
-
-        <h3>الاستخدامات (لغة مكتوبة ورسمية غالبًا)</h3>
-        <p class="g-ar"><b>1) يعوض "qui + فعل":</b></p>
-        <div class="g-ex"><span class="fr">J'ai vu des enfants jouant dans la rue.</span><span class="ar">شفت أطفال بيلعبوا في الشارع (= qui jouaient)</span></div>
-        <p class="g-ar"><b>2) السبب:</b></p>
-        <div class="g-ex"><span class="fr">Étant malade, il est resté chez lui.</span><span class="ar">علشان كان تعبان، فضل في البيت</span></div>
-        <div class="g-ex"><span class="fr">Ayant fini son travail, elle est partie.</span><span class="ar">بعد ما خلصت شغلها، مشيت</span></div>
-
-        <h3>Participe présent ≠ adjectif verbal</h3>
-        <table class="g-table">
-          <tr><th></th><th>Participe présent</th><th>Adjectif verbal</th></tr>
-          <tr><td>الدور</td><td class="ar">فعل (بيعمل حدث)</td><td class="ar">صفة (بتوصف)</td></tr>
-          <tr><td>الاتفاق</td><td class="ar">ثابت، مبيتغيرش</td><td class="ar">بيتفق في النوع والعدد</td></tr>
-          <tr><td>مثال</td><td>Cet enfant, fatiguant sa mère par ses cris...</td><td>Une histoire fascinante. / Un enfant fatigant.</td></tr>
-        </table>
-        <p class="g-ar">في كلمات إملاءها بيختلف: <span style="direction:ltr;display:inline-block">fatiguant (participe) / fatigant (adjectif)</span> — <span style="direction:ltr;display:inline-block">convainquant / convaincant</span> — <span style="direction:ltr;display:inline-block">différant / différent</span></p>
-
-        <div class="note">الفرق عن الجيرونديف (en + ant): الجيرونديف بيوصف طريقة أو وقت الفعل (tab 2). الـ participe présent لوحده بيوصف الاسم أو بيدي سبب. وفي الحالتين الفاعل لازم يكون نفسه في الجملة.</div>
-      </div>
-    </section>
-
-  </div>
+<p>القاعدة دي منفصلة عن الضمائر الأساسية (QUI, QUE, DONT, OÙ). بنستخدم LEQUEL وأشكاله مع حروف الجر، وبتتغير حسب النوع والعدد، وبتندمج مع À وDE في بعض الصور.</p><h3>قاعدة مستقلة: LEQUEL وأشكاله بعد حروف الجر</h3>
+<p class="g-ar">بنستخدم LEQUEL غالبًا بعد حرف جر لما نرجع على شيء. وبيتفق مع الاسم السابق في النوع والعدد.</p>
+<table class="g-table">
+<tr><th>النوع</th><th>مفرد</th><th>جمع</th></tr>
+<tr><td>مذكر</td><td>lequel</td><td>lesquels</td></tr>
+<tr><td>مؤنث</td><td>laquelle</td><td>lesquelles</td></tr>
+</table>
+<div class="g-ex"><span class="fr">La table sur laquelle je travaille.</span><span class="ar">الطاولة التي أعمل عليها.</span></div>
+<div class="g-ex"><span class="fr">Le laboratoire dans lequel il travaillait.</span><span class="ar">المعمل الذي كان يعمل فيه.</span></div>
+<div class="g-ex"><span class="fr">Les raisons pour lesquelles il est parti.</span><span class="ar">الأسباب التي غادر من أجلها.</span></div>
+<p class="g-ar"><strong>أمثلة لحروف الجر:</strong> avec, pour, sans, dans, sur, sous, parmi, entre, grâce à.</p>
+<h3>8) دمج LEQUEL مع À و DE</h3>
+<p class="g-ar">مع À بيحصل دمج في المذكر المفرد والجمع فقط، أما المؤنث فيفضل منفصل. ومع DE نفس الفكرة.</p>
+<table class="g-table">
+<tr><th>الضمير</th><th>مع À</th><th>مع DE</th></tr>
+<tr><td>مذكر مفرد</td><td>auquel</td><td>duquel</td></tr>
+<tr><td>مؤنث مفرد</td><td>à laquelle</td><td>de laquelle</td></tr>
+<tr><td>مذكر جمع</td><td>auxquels</td><td>desquels</td></tr>
+<tr><td>مؤنث جمع</td><td>auxquelles</td><td>desquelles</td></tr>
+</table>
+<div class="g-ex"><span class="fr">Le projet auquel je participe est important.</span><span class="ar">المشروع الذي أشارك فيه مهم. participer à.</span></div>
+<div class="g-ex"><span class="fr">La question à laquelle je réponds est difficile.</span><span class="ar">السؤال الذي أجيب عنه صعب. répondre à.</span></div>
+<div class="g-ex"><span class="fr">La maison près de laquelle j'habite.</span><span class="ar">المنزل الذي أسكن بالقرب منه.</span></div>
+<div class="g-ex"><span class="fr">Les arbres au-dessous desquels nous sommes assis.</span><span class="ar">الأشجار التي نجلس أسفلها.</span></div>
+<h3>9) الفرق بين DONT و DUQUEL</h3>
+<p class="g-ar">ملاحظة مهمة. نستخدم DONT لما DE مطلوبة مباشرة من الفعل أو الصفة أو الاسم. ونستخدم DUQUEL وأشكاله لما DE جزء من تعبير أو حرف جر مركب.</p>
+<div class="g-ex"><span class="fr">Le sujet dont je parle.</span><span class="ar">الموضوع الذي أتكلم عنه: parler DE quelque chose، لذلك DONT.</span></div>
+<div class="g-ex"><span class="fr">La maison près de laquelle j'habite.</span><span class="ar">المنزل الذي أسكن بالقرب منه: près de تعبير مركب، لذلك de laquelle.</span></div>
+<p class="g-ar"><strong>تعبيرات شائعة:</strong> près de, à côté de, au-dessus de, en face de, à l'intérieur de, au milieu de, au-dessous de.</p>
+<div class="note">لو DE جاية من الفعل نفسه: غالبًا DONT. لو جاية ضمن تعبير زي près de أو à côté de: استخدم de lequel بأشكاله المناسبة.</div>
+<h3>10) حرف جر + QUI للأشخاص</h3>
+<p class="g-ar">لما الضمير يرجع على شخص بعد حرف جر، بنستخدم غالبًا حرف الجر + QUI. أما مع الأشياء فنستخدم غالبًا حرف الجر + LEQUEL وأشكاله.</p>
+<div class="g-ex"><span class="fr">La personne à qui je parle.</span><span class="ar">الشخص الذي أتحدث إليه.</span></div>
+<div class="g-ex"><span class="fr">L'homme avec qui je travaille.</span><span class="ar">الرجل الذي أعمل معه.</span></div>
+<div class="g-ex"><span class="fr">La femme pour qui je travaille.</span><span class="ar">المرأة التي أعمل من أجلها.</span></div>
+<div class="g-ex"><span class="fr">La chaise sur laquelle je suis assis.</span><span class="ar">الكرسي الذي أجلس عليه.</span></div>
+<p class="g-ar">ملاحظة: مع parmi و entre يمكن استخدام lequel حتى عند الحديث عن أشخاص: les gens parmi lesquels il y avait des ouvriers.</p>
+</div>
+</section>
+<!-- 12. PARTICIPE PRESENT -->
+<section class="gsection" data-g="13">
+<div class="g-block">
+<h2>13. Le participe présent</h2>
+<h3>التكوين</h3>
+<p class="g-ar"><b>جذر "nous" في المضارع + ant</b> (نفس الجيرونديف، بس من غير en)</p>
+<table class="g-table">
+<tr><th>الفعل</th><th>nous (présent)</th><th>Participe présent</th></tr>
+<tr><td>parler</td><td>nous parlons</td><td>parlant</td></tr>
+<tr><td>finir</td><td>nous finissons</td><td>finissant</td></tr>
+<tr><td>faire</td><td>nous faisons</td><td>faisant</td></tr>
+<tr><td>prendre</td><td>nous prenons</td><td>prenant</td></tr>
+</table>
+<p class="note">استثناءات: être → étant / avoir → ayant / savoir → sachant</p>
+<h3>الاستخدامات (لغة مكتوبة ورسمية غالبًا)</h3>
+<p class="g-ar"><b>1) يعوض "qui + فعل":</b></p>
+<div class="g-ex"><span class="fr">J'ai vu des enfants jouant dans la rue.</span><span class="ar">شفت أطفال بيلعبوا في الشارع (= qui jouaient)</span></div>
+<p class="g-ar"><b>2) السبب:</b></p>
+<div class="g-ex"><span class="fr">Étant malade, il est resté chez lui.</span><span class="ar">علشان كان تعبان، فضل في البيت</span></div>
+<div class="g-ex"><span class="fr">Ayant fini son travail, elle est partie.</span><span class="ar">بعد ما خلصت شغلها، مشيت</span></div>
+<h3>Participe présent ≠ adjectif verbal</h3>
+<table class="g-table">
+<tr><th></th><th>Participe présent</th><th>Adjectif verbal</th></tr>
+<tr><td>الدور</td><td class="ar">فعل (بيعمل حدث)</td><td class="ar">صفة (بتوصف)</td></tr>
+<tr><td>الاتفاق</td><td class="ar">ثابت، مبيتغيرش</td><td class="ar">بيتفق في النوع والعدد</td></tr>
+<tr><td>مثال</td><td>Cet enfant, fatiguant sa mère par ses cris...</td><td>Une histoire fascinante. / Un enfant fatigant.</td></tr>
+</table>
+<p class="g-ar">في كلمات إملاءها بيختلف: <span style="direction:ltr;display:inline-block">fatiguant (participe) / fatigant (adjectif)</span> — <span style="direction:ltr;display:inline-block">convainquant / convaincant</span> — <span style="direction:ltr;display:inline-block">différant / différent</span></p>
+<div class="note">الفرق عن الجيرونديف (en + ant): الجيرونديف بيوصف طريقة أو وقت الفعل (tab 2). الـ participe présent لوحده بيوصف الاسم أو بيدي سبب. وفي الحالتين الفاعل لازم يكون نفسه في الجملة.</div>
+</div>
+<div class="g-block"><h2>تعمّق أكتر</h2>
+<h3>الأزمنة والنفي</h3>
+<p class="g-ar">المركب: <b>ayant / étant + participe passé</b> لحدث سبق الفعل الرئيسي. النفي: <b>ne ... pas</b> حوالين الـ participe.</p>
+<div class="g-ex"><span class="fr">Ne sachant pas quoi faire, il a appelé.</span><span class="ar">عشان مكانش عارف يعمل إيه، اتصل</span></div>
+<div class="g-ex"><span class="fr">Étant arrivée tôt, elle a attendu.</span><span class="ar">لأنها وصلت بدري، استنت</span></div>
+</div>
+</section>
+<section class="gsection" data-g="14"><div class="g-block"><h2>14. La concession et l'opposition</h2>
+<p class="g-ar"><b>Opposition</b>: بتقارن بين حاجتين عكس بعض. <b>Concession</b>: بتقول حاجة كان المفروض تمنع النتيجة بس النتيجة حصلت برضه (مع إن...).</p>
+<h3>الأدوات</h3>
+<table class="g-table"><tr><th dir="auto">الأداة</th><th dir="auto">بعدها</th><th dir="auto">مثال</th></tr><tr><td dir="auto">mais / pourtant / cependant</td><td dir="auto">جملة</td><td dir="auto">Il est riche, pourtant il est triste.</td></tr><tr><td dir="auto">bien que / quoique</td><td dir="auto">subjonctif</td><td dir="auto">Bien qu'il pleuve, je sors.</td></tr><tr><td dir="auto">même si</td><td dir="auto">indicatif</td><td dir="auto">Même s'il pleut, je sors.</td></tr><tr><td dir="auto">malgré / en dépit de</td><td dir="auto">اسم</td><td dir="auto">Malgré la pluie, je sors.</td></tr><tr><td dir="auto">avoir beau</td><td dir="auto">infinitif</td><td dir="auto">Il a beau essayer, il échoue.</td></tr><tr><td dir="auto">quand même / tout de même</td><td dir="auto">بعد الفعل</td><td dir="auto">Il pleut, je sors quand même.</td></tr><tr><td dir="auto">alors que / tandis que</td><td dir="auto">indicatif (مقارنة)</td><td dir="auto">Il dort alors que je travaille.</td></tr><tr><td dir="auto">au contraire / par contre</td><td dir="auto">جملة</td><td dir="auto">Moi, par contre, j'aime ça.</td></tr><tr><td dir="auto">au lieu de</td><td dir="auto">infinitif / اسم</td><td dir="auto">Au lieu de dormir, il joue.</td></tr></table>
+<div class="g-ex"><span class="fr">Bien qu'elle soit fatiguée, elle continue.</span><span class="ar">مع إنها تعبانة، مكملة</span></div>
+<div class="g-ex"><span class="fr">Tu as beau parler, il n'écoute pas.</span><span class="ar">مهما تتكلم مش بيسمع</span></div>
+<div class="note">خطأ شائع: <b>malgré que</b> تجنبها، و<b>même si</b> مبتاخدش subjonctif أبدًا.</div>
+</div></section>
+<section class="gsection" data-g="15"><div class="g-block"><h2>15. Le subjonctif présent</h2>
+<p class="g-ar">صيغة للرغبة والشعور والشك والضرورة، وغالبًا بتيجي بعد <b>que</b> ولما فاعل الجملتين مختلف.</p>
+<h3>التكوين</h3>
+<p class="g-ar">جذر <b>ils</b> في المضارع + <b>-e, -es, -e, -ions, -iez, -ent</b>. و nous/vous زي الـ imparfait.</p>
+<table class="g-table"><tr><th dir="auto">الفاعل</th><th dir="auto">parler</th><th dir="auto">finir</th><th dir="auto">prendre</th></tr><tr><td dir="auto">que je</td><td dir="auto">parle</td><td dir="auto">finisse</td><td dir="auto">prenne</td></tr><tr><td dir="auto">que tu</td><td dir="auto">parles</td><td dir="auto">finisses</td><td dir="auto">prennes</td></tr><tr><td dir="auto">qu'il</td><td dir="auto">parle</td><td dir="auto">finisse</td><td dir="auto">prenne</td></tr><tr><td dir="auto">que nous</td><td dir="auto">parlions</td><td dir="auto">finissions</td><td dir="auto">prenions</td></tr><tr><td dir="auto">que vous</td><td dir="auto">parliez</td><td dir="auto">finissiez</td><td dir="auto">preniez</td></tr><tr><td dir="auto">qu'ils</td><td dir="auto">parlent</td><td dir="auto">finissent</td><td dir="auto">prennent</td></tr></table>
+<h3>الشواذ</h3>
+<table class="g-table"><tr><th dir="auto">الفعل</th><th dir="auto">je</th><th dir="auto">nous</th></tr><tr><td dir="auto">être</td><td dir="auto">sois</td><td dir="auto">soyons</td></tr><tr><td dir="auto">avoir</td><td dir="auto">aie</td><td dir="auto">ayons</td></tr><tr><td dir="auto">aller</td><td dir="auto">aille</td><td dir="auto">allions</td></tr><tr><td dir="auto">faire</td><td dir="auto">fasse</td><td dir="auto">fassions</td></tr><tr><td dir="auto">pouvoir</td><td dir="auto">puisse</td><td dir="auto">puissions</td></tr><tr><td dir="auto">savoir</td><td dir="auto">sache</td><td dir="auto">sachions</td></tr><tr><td dir="auto">vouloir</td><td dir="auto">veuille</td><td dir="auto">voulions</td></tr></table>
+<h3>امتى؟</h3>
+<table class="g-table"><tr><th dir="auto">المعنى</th><th dir="auto">أمثلة</th></tr><tr><td dir="auto">ضرورة</td><td dir="auto">il faut que, il est nécessaire que</td></tr><tr><td dir="auto">رغبة</td><td dir="auto">je veux que, je souhaite que, j'aimerais que</td></tr><tr><td dir="auto">شعور</td><td dir="auto">je suis content que, j'ai peur que</td></tr><tr><td dir="auto">شك ونفي الرأي</td><td dir="auto">je doute que, je ne pense pas que</td></tr><tr><td dir="auto">روابط</td><td dir="auto">pour que, avant que, bien que, jusqu'à ce que, sans que</td></tr></table>
+<div class="g-ex"><span class="fr">Il faut que tu viennes.</span><span class="ar">لازم تيجي</span></div>
+<div class="g-ex"><span class="fr">Je veux qu'il fasse attention.</span><span class="ar">عايزه ياخد باله</span></div>
+<div class="note"><b>je pense que / j'espère que</b> بعدهم indicatif. ولو الفاعل واحد استخدم المصدر: <b>Je veux partir</b> مش "je veux que je parte".</div>
+</div></section>
+<section class="gsection" data-g="16"><div class="g-block"><h2>16. Le plus-que-parfait</h2>
+<p class="g-ar">"الماضي الأقدم": حاجة كانت حصلت قبل حاجة تانية في الماضي.</p>
+<h3>التكوين</h3>
+<p class="g-ar"><b>avoir / être في الـ imparfait + participe passé</b>. اختيار المساعد والاتفاق زي passé composé بالظبط.</p>
+<table class="g-table"><tr><th dir="auto">parler</th><th dir="auto">partir</th><th dir="auto">se lever</th></tr><tr><td dir="auto">j'avais parlé</td><td dir="auto">j'étais parti(e)</td><td dir="auto">je m'étais levé(e)</td></tr><tr><td dir="auto">tu avais parlé</td><td dir="auto">tu étais parti(e)</td><td dir="auto">tu t'étais levé(e)</td></tr><tr><td dir="auto">il avait parlé</td><td dir="auto">elle était partie</td><td dir="auto">il s'était levé</td></tr><tr><td dir="auto">nous avions parlé</td><td dir="auto">nous étions parti(e)s</td><td dir="auto">nous nous étions levé(e)s</td></tr><tr><td dir="auto">vous aviez parlé</td><td dir="auto">vous étiez parti(e)(s)</td><td dir="auto">vous vous étiez levé(e)(s)</td></tr><tr><td dir="auto">ils avaient parlé</td><td dir="auto">elles étaient parties</td><td dir="auto">ils s'étaient levés</td></tr></table>
+<div class="g-ex"><span class="fr">Quand je suis arrivé, le train était déjà parti.</span><span class="ar">لما وصلت كان القطر مشي خلاص</span></div>
+<div class="g-ex"><span class="fr">Il a perdu la montre qu'il avait achetée.</span><span class="ar">ضيّع الساعة اللي كان اشتراها</span></div>
+<div class="g-ex"><span class="fr">Si tu avais étudié, tu aurais réussi.</span><span class="ar">لو كنت ذاكرت كنت نجحت</span></div>
+<div class="note">كلمات بتدل عليه: <b>déjà, pas encore, la veille, auparavant</b>.</div>
+</div></section>
+<section class="gsection" data-g="17"><div class="g-block"><h2>17. Le discours indirect</h2>
+<p class="g-ar">نقل كلام حد من غير علامات تنصيص. بتتغير الضماير، ولو فعل النقل في الماضي بيتغير الزمن والظروف.</p>
+<h3>أدوات الربط</h3>
+<table class="g-table"><tr><th dir="auto">الكلام المباشر</th><th dir="auto">غير المباشر</th></tr><tr><td dir="auto">جملة خبرية</td><td dir="auto">il dit que...</td></tr><tr><td dir="auto">سؤال بـ oui/non</td><td dir="auto">il demande si...</td></tr><tr><td dir="auto">qu'est-ce que</td><td dir="auto">ce que</td></tr><tr><td dir="auto">qu'est-ce qui</td><td dir="auto">ce qui</td></tr><tr><td dir="auto">où, quand, comment, pourquoi</td><td dir="auto">زي ما هي، من غير قلب</td></tr><tr><td dir="auto">أمر</td><td dir="auto">de + infinitif</td></tr></table>
+<h3>concordance des temps (فعل النقل ماضي)</h3>
+<table class="g-table"><tr><th dir="auto">المباشر</th><th dir="auto">يبقى</th></tr><tr><td dir="auto">présent</td><td dir="auto">imparfait</td></tr><tr><td dir="auto">passé composé</td><td dir="auto">plus-que-parfait</td></tr><tr><td dir="auto">futur simple</td><td dir="auto">conditionnel présent</td></tr><tr><td dir="auto">imparfait / conditionnel / subjonctif</td><td dir="auto">زي ما هو</td></tr></table>
+<h3>الظروف</h3>
+<table class="g-table"><tr><th dir="auto">aujourd'hui</th><th dir="auto">ce jour-là</th></tr><tr><td dir="auto">hier</td><td dir="auto">la veille</td></tr><tr><td dir="auto">demain</td><td dir="auto">le lendemain</td></tr><tr><td dir="auto">maintenant</td><td dir="auto">à ce moment-là</td></tr><tr><td dir="auto">la semaine prochaine</td><td dir="auto">la semaine suivante</td></tr></table>
+<div class="g-ex"><span class="fr">« Je viendrai demain. » → Il a dit qu'il viendrait le lendemain.</span><span class="ar">قال إنه هييجي تاني يوم</span></div>
+<div class="g-ex"><span class="fr">« Ferme la porte ! » → Il m'a dit de fermer la porte.</span><span class="ar">قال لي اقفل الباب</span></div>
+<div class="g-ex"><span class="fr">« Tu as fini ? » → Elle m'a demandé si j'avais fini.</span><span class="ar">سألتني لو كنت خلصت</span></div>
+</div></section>
+<section class="gsection" data-g="18"><div class="g-block"><h2>18. Les pronoms COD, COI, y, en</h2>
+<table class="g-table"><tr><th dir="auto">الضمير</th><th dir="auto">بيعوض</th><th dir="auto">مثال</th></tr><tr><td dir="auto">le, la, l', les</td><td dir="auto">مفعول مباشر</td><td dir="auto">Je le vois.</td></tr><tr><td dir="auto">lui, leur</td><td dir="auto">à + شخص</td><td dir="auto">Je lui parle.</td></tr><tr><td dir="auto">y</td><td dir="auto">à + شيء / مكان</td><td dir="auto">J'y vais. / J'y pense.</td></tr><tr><td dir="auto">en</td><td dir="auto">de + شيء / كمية</td><td dir="auto">J'en veux deux.</td></tr><tr><td dir="auto">me, te, nous, vous</td><td dir="auto">مباشر أو غير مباشر</td><td dir="auto">Il me regarde.</td></tr></table>
+<h3>الترتيب</h3>
+<p class="g-ar">قبل الفعل: <b>me/te/se/nous/vous → le/la/les → lui/leur → y → en</b>. وفي passé composé قبل المساعد، ومع فعلين قبل المصدر.</p>
+<div class="g-ex"><span class="fr">Je le lui ai donné.</span><span class="ar">اديتهوله</span></div>
+<div class="g-ex"><span class="fr">Je vais y aller.</span><span class="ar">هروح هناك</span></div>
+<div class="g-ex"><span class="fr">Donne-le-moi ! / Ne me le donne pas !</span><span class="ar">هاتهولي / متدهوليش</span></div>
+<div class="note">مع الـ COD اللي قبل avoir الـ participe بيتفق: <b>La lettre ? Je l'ai écrite.</b> ومفيش اتفاق مع en.</div>
+</div></section>
+<section class="gsection" data-g="19"><div class="g-block"><h2>19. L'expression du but (الهدف)</h2>
+<table class="g-table"><tr><th dir="auto">الأداة</th><th dir="auto">بعدها</th></tr><tr><td dir="auto">pour / afin de</td><td dir="auto">infinitif (نفس الفاعل)</td></tr><tr><td dir="auto">pour que / afin que</td><td dir="auto">subjonctif (فاعل مختلف)</td></tr><tr><td dir="auto">de peur de / de crainte de</td><td dir="auto">infinitif أو اسم (تجنّب)</td></tr><tr><td dir="auto">de peur que</td><td dir="auto">subjonctif</td></tr><tr><td dir="auto">en vue de</td><td dir="auto">اسم أو infinitif (رسمي)</td></tr><tr><td dir="auto">pour ne pas</td><td dir="auto">infinitif</td></tr></table>
+<div class="g-ex"><span class="fr">J'étudie pour réussir.</span><span class="ar">بذاكر عشان أنجح</span></div>
+<div class="g-ex"><span class="fr">Je parle lentement pour que tu comprennes.</span><span class="ar">بتكلم بالراحة عشان تفهم</span></div>
+<div class="g-ex"><span class="fr">Il se dépêche pour ne pas être en retard.</span><span class="ar">بيستعجل عشان ميتأخرش</span></div>
+</div></section>
+<section class="gsection" data-g="20"><div class="g-block"><h2>20. L'expression du temps</h2>
+<table class="g-table"><tr><th dir="auto">الأداة</th><th dir="auto">المعنى</th><th dir="auto">مثال</th></tr><tr><td dir="auto">depuis</td><td dir="auto">من (ولسه مستمر)</td><td dir="auto">J'habite ici depuis un an.</td></tr><tr><td dir="auto">pendant</td><td dir="auto">لمدة (فترة محددة)</td><td dir="auto">J'ai dormi pendant huit heures.</td></tr><tr><td dir="auto">il y a</td><td dir="auto">من ... فاتت</td><td dir="auto">Il est parti il y a deux jours.</td></tr><tr><td dir="auto">dans</td><td dir="auto">بعد (في المستقبل)</td><td dir="auto">Je reviens dans une heure.</td></tr><tr><td dir="auto">en</td><td dir="auto">خلال (وقت الإنجاز)</td><td dir="auto">J'ai fini en dix minutes.</td></tr><tr><td dir="auto">pour</td><td dir="auto">لمدة مخططة</td><td dir="auto">Je pars pour une semaine.</td></tr><tr><td dir="auto">avant de + infinitif</td><td dir="auto">قبل ما</td><td dir="auto">Avant de sortir, ferme.</td></tr><tr><td dir="auto">avant que + subjonctif</td><td dir="auto">قبل ما (فاعل تاني)</td><td dir="auto">Avant qu'il parte, parle-lui.</td></tr><tr><td dir="auto">après + infinitif passé</td><td dir="auto">بعد ما</td><td dir="auto">Après avoir mangé, il dort.</td></tr><tr><td dir="auto">après que + indicatif</td><td dir="auto">بعد ما</td><td dir="auto">Après qu'il est parti, j'ai dormi.</td></tr><tr><td dir="auto">dès que / aussitôt que</td><td dir="auto">أول ما</td><td dir="auto">Dès que tu arrives, appelle.</td></tr><tr><td dir="auto">jusqu'à ce que + subjonctif</td><td dir="auto">لحد ما</td><td dir="auto">Attends jusqu'à ce que je vienne.</td></tr></table>
+<p class="g-ar"><b>infinitif passé</b> = avoir / être + participe passé: après <b>être arrivée</b>, elle a appelé.</p>
+</div></section>
+<section class="gsection" data-g="21"><div class="g-block"><h2>21. Le comparatif et le superlatif</h2>
+<table class="g-table"><tr><th dir="auto">مع</th><th dir="auto">أكتر</th><th dir="auto">أقل</th><th dir="auto">زي</th></tr><tr><td dir="auto">صفة / حال</td><td dir="auto">plus ... que</td><td dir="auto">moins ... que</td><td dir="auto">aussi ... que</td></tr><tr><td dir="auto">اسم</td><td dir="auto">plus de ... que</td><td dir="auto">moins de ... que</td><td dir="auto">autant de ... que</td></tr><tr><td dir="auto">فعل</td><td dir="auto">plus que</td><td dir="auto">moins que</td><td dir="auto">autant que</td></tr></table>
+<h3>الشواذ</h3>
+<table class="g-table"><tr><th dir="auto">الأصل</th><th dir="auto">المقارنة</th><th dir="auto">التفضيل</th></tr><tr><td dir="auto">bon (صفة)</td><td dir="auto">meilleur</td><td dir="auto">le meilleur</td></tr><tr><td dir="auto">bien (حال)</td><td dir="auto">mieux</td><td dir="auto">le mieux</td></tr><tr><td dir="auto">mauvais</td><td dir="auto">pire / plus mauvais</td><td dir="auto">le pire</td></tr></table>
+<h3>superlatif</h3>
+<p class="g-ar"><b>le / la / les + plus / moins + صفة + de</b> (مش dans).</p>
+<div class="g-ex"><span class="fr">C'est la plus grande ville du pays.</span><span class="ar">دي أكبر مدينة في البلد</span></div>
+<div class="g-ex"><span class="fr">Il chante mieux que moi.</span><span class="ar">بيغني أحسن مني</span></div>
+<div class="note">مفيش <s>plus bon</s>، الصح <b>meilleur</b>.</div>
+</div></section>
+<section class="gsection" data-g="22"><div class="g-block"><h2>22. La négation</h2>
+<table class="g-table"><tr><th dir="auto">النفي</th><th dir="auto">المعنى</th><th dir="auto">مثال</th></tr><tr><td dir="auto">ne...pas</td><td dir="auto">مش</td><td dir="auto">Je ne sais pas.</td></tr><tr><td dir="auto">ne...plus</td><td dir="auto">مبقاش</td><td dir="auto">Il ne fume plus.</td></tr><tr><td dir="auto">ne...jamais</td><td dir="auto">عمره ما</td><td dir="auto">Je n'ai jamais vu ça.</td></tr><tr><td dir="auto">ne...rien</td><td dir="auto">ولا حاجة</td><td dir="auto">Je n'ai rien fait.</td></tr><tr><td dir="auto">ne...personne</td><td dir="auto">ولا حد</td><td dir="auto">Je n'ai vu personne.</td></tr><tr><td dir="auto">ne...que</td><td dir="auto">مش غير (مش نفي حقيقي)</td><td dir="auto">Il n'a que dix euros.</td></tr><tr><td dir="auto">ne...pas encore</td><td dir="auto">لسه</td><td dir="auto">Il n'est pas encore là.</td></tr><tr><td dir="auto">ne...ni...ni</td><td dir="auto">لا... ولا</td><td dir="auto">Je n'aime ni le thé ni le café.</td></tr><tr><td dir="auto">ne...aucun(e)</td><td dir="auto">ولا أي</td><td dir="auto">Je n'ai aucune idée.</td></tr></table>
+<p class="g-ar"><b>personne / rien</b> ممكن يبقوا فاعل: Personne n'est venu. / Rien ne va. ومع المصدر الاتنين قبله: <b>ne pas fumer</b>.</p>
+<div class="g-ex"><span class="fr">Si, je viens !</span><span class="ar">لأ، أنا جاي (si رد على سؤال منفي)</span></div>
+<div class="note">في الكلام العامي <b>ne</b> بتتشال، بس في الكتابة لازم.</div>
+</div></section>
+<section class="gsection" data-g="23"><div class="g-block"><h2>23. Les pronoms possessifs et démonstratifs</h2>
+<h3>الملكية (بتعوض اسم + صفة ملكية)</h3>
+<table class="g-table"><tr><th dir="auto">صاحبها</th><th dir="auto">مذكر</th><th dir="auto">مؤنث</th><th dir="auto">جمع</th></tr><tr><td dir="auto">je</td><td dir="auto">le mien</td><td dir="auto">la mienne</td><td dir="auto">les miens / miennes</td></tr><tr><td dir="auto">tu</td><td dir="auto">le tien</td><td dir="auto">la tienne</td><td dir="auto">les tiens / tiennes</td></tr><tr><td dir="auto">il/elle</td><td dir="auto">le sien</td><td dir="auto">la sienne</td><td dir="auto">les siens / siennes</td></tr><tr><td dir="auto">nous</td><td dir="auto">le nôtre</td><td dir="auto">la nôtre</td><td dir="auto">les nôtres</td></tr><tr><td dir="auto">vous</td><td dir="auto">le vôtre</td><td dir="auto">la vôtre</td><td dir="auto">les vôtres</td></tr><tr><td dir="auto">ils/elles</td><td dir="auto">le leur</td><td dir="auto">la leur</td><td dir="auto">les leurs</td></tr></table>
+<h3>الإشارة</h3>
+<table class="g-table"><tr><th dir="auto"> </th><th dir="auto">مذكر</th><th dir="auto">مؤنث</th></tr><tr><td dir="auto">مفرد</td><td dir="auto">celui</td><td dir="auto">celle</td></tr><tr><td dir="auto">جمع</td><td dir="auto">ceux</td><td dir="auto">celles</td></tr></table>
+<p class="g-ar">لازم بعدها <b>-ci / -là</b> أو <b>de</b> أو ضمير موصول.</p>
+<div class="g-ex"><span class="fr">Ta voiture est rapide, la mienne est lente.</span><span class="ar">عربيتك سريعة وبتاعتي بطيئة</span></div>
+<div class="g-ex"><span class="fr">Ce sac ? C'est celui de Marie.</span><span class="ar">دي شنطة ماري</span></div>
+<div class="g-ex"><span class="fr">Ceux qui travaillent réussissent.</span><span class="ar">اللي بيشتغلوا بينجحوا</span></div>
+</div></section>
+<section class="gsection" data-g="24"><div class="g-block"><h2>24. La mise en relief (التأكيد)</h2>
+<table class="g-table"><tr><th dir="auto">المطلوب تأكيده</th><th dir="auto">التركيب</th></tr><tr><td dir="auto">الفاعل</td><td dir="auto">C'est ... qui</td></tr><tr><td dir="auto">المفعول / المكان / الوقت</td><td dir="auto">C'est ... que</td></tr><tr><td dir="auto">فكرة فاعل</td><td dir="auto">Ce qui ..., c'est ...</td></tr><tr><td dir="auto">فكرة مفعول</td><td dir="auto">Ce que ..., c'est ...</td></tr><tr><td dir="auto">مع de</td><td dir="auto">Ce dont ..., c'est ...</td></tr></table>
+<div class="g-ex"><span class="fr">C'est moi qui ai raison.</span><span class="ar">أنا اللي عندي حق (الفعل بيتفق مع moi)</span></div>
+<div class="g-ex"><span class="fr">C'est à Bangui que je travaille.</span><span class="ar">في بانجي بالذات بشتغل</span></div>
+<div class="g-ex"><span class="fr">Ce que j'aime, c'est le calme.</span><span class="ar">اللي بحبه هو الهدوء</span></div>
+</div></section>
+</div>
 </main>
-
 <footer id="foot-text">27 leçons · appuie pour retourner la carte</footer>
-
 <script>
 const DATA = [
 {c:1, t:"adapter", fr:"changer une chose pour qu'elle convienne à une situation", ar:"يُكيّف / يُقلم"},
@@ -945,7 +1176,6 @@ const DATA = [
 {c:16, t:"le gai savoir", fr:"expression : la joie d'apprendre, le plaisir du savoir", ar:"متعة المعرفة"},
 {c:16, t:"la frustration", fr:"sentiment de déception, d'insatisfaction", ar:"الإحباط"},
 {c:16, t:"inédit(e)", fr:"qui n'a jamais été fait ou vu avant", ar:"غير مسبوق / جديد كليًا"},
-{c:16, t:"un défi", fr:"un challenge à relever", ar:"تحدي"},
 {c:16, t:"mêler", fr:"combiner, mélanger plusieurs éléments", ar:"يمزج / يخلط"},
 {c:16, t:"une immersion", fr:"fait de plonger complètement dans une expérience", ar:"الانغماس (في تجربة/قصة)"},
 {c:16, t:"fascinant(e)", fr:"qui suscite une grande admiration, très attirant", ar:"ساحر / مبهر"},
@@ -996,7 +1226,6 @@ const DATA = [
 {c:19, t:"sauter", fr:"se projeter en l'air d'un bond ; (fig.) exploser, céder", ar:"يقفز / ينفجر"},
 {c:19, t:"décrocher", fr:"détacher ce qui était accroché ; (fam.) obtenir", ar:"ينزع / يفك (شيء معلّق)"},
 {c:19, t:"un extincteur", fr:"appareil portatif servant à éteindre un incendie", ar:"طفاية حريق"},
-{c:19, t:"grimper", fr:"monter en s'agrippant", ar:"يتسلق"},
 {c:19, t:"la propagation", fr:"fait de se répandre, de s'étendre de proche en proche (feu, nouvelle)", ar:"الانتشار"},
 {c:19, t:"alentour", fr:"dans les environs, autour", ar:"في المحيط / حول المكان"},
 {c:19, t:"l'étoffe", fr:"tissu ; (fig.) qualités, envergure d'une personne", ar:"قماش / (مجازًا) معدن الشخص وقدراته"},
@@ -1042,8 +1271,6 @@ const DATA = [
 {c:22, t:"se dérouler", fr:"avoir lieu, se passer (un événement)", ar:"يجري / يحدث"},
 {c:22, t:"se produire", fr:"arriver, avoir lieu", ar:"يحدث / يقع"},
 {c:22, t:"un prototype", fr:"premier modèle d'un objet, avant la fabrication en série", ar:"نموذج أولي"},
-{c:22, t:"inventer", fr:"créer quelque chose de nouveau", ar:"يخترع"},
-{c:22, t:"bouger", fr:"changer de place, remuer", ar:"يتحرك"},
 {c:22, t:"vibrer", fr:"trembler rapidement (un son, un téléphone)", ar:"يهتز"},
 
 {c:23, t:"une bourse", fr:"aide financière accordée à un étudiant", ar:"منحة دراسية"},
@@ -1051,7 +1278,6 @@ const DATA = [
 {c:23, t:"irréaliste", fr:"qui ne tient pas compte de la réalité", ar:"غير واقعي"},
 {c:23, t:"lucide", fr:"qui voit les choses clairement, avec bon sens", ar:"واعٍ / صافي الذهن"},
 {c:23, t:"une mollette", fr:"petite roue qu'on tourne avec le doigt pour régler quelque chose", ar:"عجلة صغيرة للضبط"},
-{c:23, t:"un marteau", fr:"outil pour enfoncer des clous", ar:"شاكوش / مطرقة"},
 {c:23, t:"un tournevis", fr:"outil pour visser et dévisser", ar:"مفك"},
 {c:23, t:"une montgolfière", fr:"grand ballon qui s'élève dans les airs grâce à de l'air chaud", ar:"بالون هوائي / منطاد"},
 {c:23, t:"un moulin à vent", fr:"bâtiment dont les ailes tournent avec le vent pour moudre le grain", ar:"طاحونة هواء"},
@@ -1060,17 +1286,12 @@ const DATA = [
 {c:23, t:"l'atelier", fr:"lieu où travaille un artisan ou un ouvrier", ar:"ورشة"},
 {c:23, t:"un paysan", fr:"personne qui vit et travaille à la campagne, agriculteur", ar:"فلاح"},
 {c:23, t:"le filigrane (= watermark)", fr:"dessin visible par transparence dans le papier ou sur une image", ar:"علامة مائية"},
-{c:23, t:"un maraîcher", fr:"agriculteur qui cultive des légumes", ar:"مزارع خضروات"},
 {c:23, t:"cultiver", fr:"travailler la terre pour faire pousser des plantes", ar:"يزرع"},
 {c:23, t:"affranchi(e) = libéré(e)", fr:"qui a été rendu libre (affranchir : libérer)", ar:"يحرّر / متحرر"},
-{c:23, t:"émerger", fr:"sortir de l'eau, apparaître, se faire connaître", ar:"يظهر / يبرز"},
 {c:23, t:"une anémone", fr:"fleur sauvage colorée ; animal marin (anémone de mer)", ar:"شقائق النعمان"},
 {c:23, t:"un enjeu = un défi", fr:"ce qu'on peut gagner ou perdre dans une action", ar:"رهان / تحدٍّ"},
 {c:23, t:"une flèche", fr:"projectile lancé avec un arc ; signe indiquant une direction", ar:"سهم"},
 
-{c:24, t:"se rebeller (se rebellaient) = se révolter", fr:"s'opposer à une autorité", ar:"يتمردون"},
-{c:24, t:"un gosse", fr:"(familier) un enfant", ar:"ولد / طفل (عامية)"},
-{c:24, t:"un laboratoire", fr:"lieu équipé pour faire des expériences scientifiques", ar:"معمل / مختبر"},
 {c:24, t:"aveugle (aveugles)", fr:"qui ne voit pas, privé de la vue", ar:"أعمى (عميان)"},
 {c:24, t:"procurer (procurait) = donner / se procurer", fr:"faire obtenir ; se procurer : obtenir pour soi", ar:"يمنح / يحصل على"},
 {c:24, t:"imminent(e)", fr:"qui va se produire très bientôt", ar:"وشيك"},
@@ -1117,7 +1338,6 @@ const DATA = [
 {c:25, t:"pêcher", fr:"prendre des poissons", ar:"يصطاد السمك"},
 {c:25, t:"puis", fr:"ensuite, après cela", ar:"ثم / بعد ذلك"},
 
-{c:26, t:"un ouvrier (des ouvriers)", fr:"personne qui fait un travail manuel, souvent en usine ou sur un chantier", ar:"عامل (عمال)"},
 {c:26, t:"une cime", fr:"sommet d'une montagne ou d'un arbre", ar:"قمة"},
 {c:26, t:"paisible", fr:"calme, tranquille", ar:"هادئ / مسالم"},
 {c:26, t:"une vallée", fr:"espace creux entre deux montagnes", ar:"وادي"},
@@ -1128,7 +1348,6 @@ const DATA = [
 {c:26, t:"préserver (= protéger)", fr:"garder de tout dommage, protéger", ar:"يحمي / يحافظ على"},
 {c:26, t:"orgueilleux(se)", fr:"qui a une trop haute opinion de lui-même", ar:"مغرور / متكبر"},
 {c:26, t:"culminer", fr:"atteindre son point le plus haut", ar:"يبلغ ذروته"},
-{c:26, t:"fascinant(e)", fr:"qui attire et captive fortement", ar:"فاتن / مذهل"},
 {c:26, t:"une conquête", fr:"action de conquérir ; victoire, réussite difficile", ar:"غزو / فتح / إنجاز"},
 {c:26, t:"l'ascension", fr:"action de monter, de gravir (une montagne)", ar:"الصعود"},
 {c:26, t:"étroit(e)", fr:"peu large", ar:"ضيق"},
@@ -1145,7 +1364,6 @@ const DATA = [
 {c:27, t:"trembler", fr:"être agité de petits mouvements involontaires (froid, peur)", ar:"يرتعش / يرتجف"},
 {c:27, t:"la ceinture de sécurité", fr:"sangle qui retient les passagers d'une voiture", ar:"حزام الأمان"},
 {c:27, t:"l'essorage", fr:"action d'extraire l'eau du linge (machine à laver)", ar:"عصر الغسيل"},
-{c:27, t:"se méfier (= ne pas avoir confiance)", fr:"ne pas faire confiance, rester sur ses gardes", ar:"لا يثق / يحذر"},
 {c:27, t:"l'opposition", fr:"fait de s'opposer ; ensemble des partis contre le pouvoir", ar:"المعارضة"},
 {c:27, t:"chronique", fr:"qui dure longtemps (une maladie chronique)", ar:"مزمن"},
 {c:27, t:"tromper", fr:"induire en erreur ; être infidèle", ar:"يخدع"},
@@ -1156,6 +1374,64 @@ const DATA = [
 {c:27, t:"l'angoisse", fr:"peur intense, sentiment d'oppression", ar:"قلق شديد / كرب"},
 {c:27, t:"les galères", fr:"(familier) situation difficile, pénible", ar:"متاعب / ورطة"},
 {c:27, t:"les répartitions", fr:"distribution, partage entre plusieurs personnes ou lieux", ar:"التوزيع"},
+{c:29, t:"forger", fr:"fabriquer, inventer de toutes pièces ; façonner (un caractère)", ar:"يختلق / يصنع ويشكّل"},
+{c:29, t:"un tourment", fr:"une grande souffrance physique ou morale", ar:"عذاب"},
+{c:29, t:"décisif(ve)", fr:"qui détermine le résultat", ar:"حاسم"},
+{c:29, t:"confronté(e) à", fr:"qui doit faire face à (une difficulté)", ar:"في مواجهة / بيواجه"},
+{c:29, t:"un dilemme", fr:"un choix difficile entre deux solutions", ar:"خيار صعب / حيرة"},
+{c:29, t:"incessant(e)", fr:"qui ne s'arrête pas, qui se répète", ar:"مستمر / متكرر بلا توقف"},
+{c:29, t:"une entité", fr:"ce qui existe comme un ensemble distinct", ar:"كيان"},
+{c:29, t:"désormais", fr:"à partir de maintenant", ar:"من الآن فصاعدًا"},
+{c:29, t:"perçu(e)", fr:"compris, ressenti d'une certaine façon", ar:"مُدرَك / منظور إليه"},
+{c:29, t:"fatidique", fr:"fixé par le destin, qui change tout", ar:"مصيري"},
+{c:29, t:"teinté(e) de", fr:"légèrement coloré ; marqué par (un sentiment)", ar:"ملوّن / مشوب بـ"},
+{c:29, t:"récurrent(e)", fr:"qui revient régulièrement", ar:"متكرر"},
+{c:29, t:"évoluer", fr:"changer, se transformer progressivement", ar:"يتطور / يتغير"},
+{c:29, t:"tandis que", fr:"pendant que ; alors que (opposition)", ar:"بينما"},
+{c:29, t:"sage", fr:"raisonnable, prudent ; calme (un enfant)", ar:"عاقل / حكيم"},
+{c:29, t:"un hébergement", fr:"le lieu où l'on loge temporairement", ar:"إقامة / سكن مؤقت"},
+
+{c:30, t:"brisé(e)", fr:"cassé en morceaux (briser = casser)", ar:"مكسور"},
+{c:30, t:"le pouvoir", fr:"la capacité d'agir ; l'autorité", ar:"السلطة / القدرة"},
+{c:30, t:"incarner", fr:"représenter une idée ou un personnage", ar:"يجسّد"},
+{c:30, t:"ému(e)", fr:"touché par une émotion", ar:"متأثر"},
+{c:30, t:"handicapé(e)", fr:"qui a un handicap", ar:"من ذوي الإعاقة"},
+{c:30, t:"gêner", fr:"déranger, mettre mal à l'aise", ar:"يحرج / يضايق"},
+{c:30, t:"lasser (ça m'a lassé)", fr:"fatiguer, ennuyer à force de répétition", ar:"يزهّق / يخلي الواحد يملّ"},
+{c:30, t:"une épreuve", fr:"un examen ; une difficulté de la vie", ar:"اختبار / محنة"},
+{c:30, t:"le brevet", fr:"le diplôme de fin de collège en France", ar:"الشهادة الإعدادية"},
+{c:30, t:"gravé(e)", fr:"taillé dans une matière ; fixé dans la mémoire", ar:"محفور"},
+{c:30, t:"un sentiment", fr:"ce que l'on ressent", ar:"شعور"},
+{c:30, t:"l'instruction", fr:"l'enseignement reçu ; un ordre, une consigne", ar:"تعليم / تعليمات"},
+
+{c:31, t:"une cabane", fr:"une petite maison simple, souvent en bois", ar:"عشة / كوخ"},
+{c:31, t:"pareil(le)", fr:"identique, semblable", ar:"زيّه / مشابه"},
+{c:31, t:"la parité", fr:"l'égalité de représentation entre deux groupes", ar:"المناصفة / المساواة"},
+{c:31, t:"équilibrer", fr:"mettre en équilibre", ar:"يوازن"},
+{c:31, t:"un pingouin", fr:"un oiseau marin noir et blanc", ar:"بطريق"},
+{c:31, t:"un mineur", fr:"une personne de moins de 18 ans", ar:"قاصر"},
+
+{c:32, t:"conservateur / conservatrice", fr:"attaché aux traditions, qui refuse le changement", ar:"محافظ / متمسك بالعادات"},
+{c:32, t:"se serrer les coudes", fr:"s'aider, être solidaires", ar:"يقفوا في ضهر بعض"},
+{c:32, t:"faire avancer", fr:"pousser quelqu'un ou quelque chose à progresser", ar:"يحرّك / يقدّم"},
+{c:32, t:"un gamin", fr:"(familier) un garçon, un enfant", ar:"عيّل / ولد"},
+{c:32, t:"la rébellion", fr:"la révolte contre une autorité", ar:"تمرد"},
+{c:32, t:"manipuler", fr:"manier un objet ; influencer quelqu'un en cachette", ar:"يتلاعب بـ / يمسك ويستخدم"},
+{c:32, t:"se laisser inspirer", fr:"accepter de recevoir des idées de quelque chose", ar:"يستلهم"},
+{c:32, t:"un fouet", fr:"une lanière pour frapper ; un ustensile pour battre", ar:"كرباج / مضرب (مطبخ)"},
+{c:32, t:"un baume", fr:"une pommade ; (fig.) ce qui console", ar:"مرهم / بلسم"},
+{c:32, t:"se moquer de", fr:"rire de quelqu'un, le ridiculiser", ar:"يتريق على"},
+{c:32, t:"griser", fr:"enivrer, rendre euphorique", ar:"يُسكر / ينشّي"},
+{c:32, t:"salutiste", fr:"membre de l'Armée du salut (organisation caritative)", ar:"تابع لجيش الخلاص (جمعية خيرية)"},
+{c:32, t:"une souscription", fr:"un engagement à verser une somme ; une collecte", ar:"اكتتاب / حملة تبرعات"},
+{c:32, t:"l'ingratitude", fr:"le manque de reconnaissance", ar:"نكران الجميل"},
+{c:32, t:"une insulte", fr:"une parole qui blesse, qui offense", ar:"شتيمة / إهانة"},
+{c:32, t:"la cohésion", fr:"l'union solide d'un groupe", ar:"تماسك"},
+{c:32, t:"solidaire", fr:"qui soutient les autres", ar:"متضامن"},
+{c:32, t:"une proposition", fr:"une idée que l'on soumet", ar:"اقتراح"},
+{c:32, t:"un pôle d'attraction", fr:"un lieu ou une chose qui attire beaucoup", ar:"مركز جذب"},
+{c:32, t:"à la une", fr:"à la première page d'un journal", ar:"في الصفحة الأولى"},
+
 ];
 
 const lessonsEl = document.getElementById('lessons');
@@ -1210,6 +1486,10 @@ function render(){
     title.className = 'lesson-title';
     title.textContent = 'Leçon ' + n;
     lessonsEl.appendChild(title);
+    const count = document.createElement('div');
+    count.className = 'lesson-count';
+    count.textContent = DATA.filter(d => d.c === n).length + ' mots';
+    lessonsEl.appendChild(count);
 
     const grid = document.createElement('div');
     grid.className = 'grid';
@@ -1242,23 +1522,37 @@ function makeCard(d){
   return card;
 }
 
+const vocabFoot = lessonNums.length + ' leçons · ' + DATA.length + ' mots · appuie pour retourner la carte';
+footEl.textContent = vocabFoot;
 searchEl.addEventListener('input', render);
 render();
 
 /* ---- grammaire tabs ---- */
 const gramTitles = {
-  1:"1. Tout",
+  1:"1. TOUT",
   2:"2. Gérondif",
   3:"3. Cause/Cons.",
   4:"4. Relatifs",
-  5:"5. de / à",
-  6:"6. Temps",
-  7:"7. Nominalisation",
-  8:"8. Actif/Passif",
-  9:"9. Conditionnel",
-  10:"10. Pronominaux",
-  11:"11. Lequel",
-  12:"12. Part. présent"
+  5:"5. CE qui / que / dont",
+  6:"6. de / à",
+  7:"7. Temps",
+  8:"8. Nominalisation",
+  9:"9. Actif/Passif",
+  10:"10. Conditionnel",
+  11:"11. Pronominaux",
+  12:"12. Lequel",
+  13:"13. Part. présent",
+  14:"14. Concession",
+  15:"15. Subjonctif",
+  16:"16. Plus-que-parfait",
+  17:"17. Discours indirect",
+  18:"18. Pronoms COD/COI",
+  19:"19. Le but",
+  20:"20. Le temps",
+  21:"21. Comparatif",
+  22:"22. La négation",
+  23:"23. Possessifs/Démonstr.",
+  24:"24. Mise en relief"
 };
 Object.keys(gramTitles).forEach((id, idx) => {
   const b = document.createElement('button');
@@ -1284,7 +1578,7 @@ btnVocab.onclick = () => {
   tabsEl.style.display = 'flex';
   gtabsEl.style.display = 'none';
   searchEl.style.display = 'block';
-  footEl.textContent = '27 leçons · appuie pour retourner la carte';
+  footEl.textContent = vocabFoot;
 };
 btnGram.onclick = () => {
   btnGram.classList.add('active');
@@ -1294,7 +1588,7 @@ btnGram.onclick = () => {
   tabsEl.style.display = 'none';
   gtabsEl.style.display = 'flex';
   searchEl.style.display = 'none';
-  footEl.textContent = '12 fiches de grammaire';
+  footEl.textContent = Object.keys(gramTitles).length + ' fiches de grammaire';
 };
 </script>
 </body>
